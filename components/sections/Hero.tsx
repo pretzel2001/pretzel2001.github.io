@@ -664,8 +664,8 @@ useEffect(() => {
         <span className="text-xs font-mono text-zinc-400 dark:text-zinc-500">Anannya_Preeta_SWE_Resume.pdf</span>
         
         <a
-          href="/Anannya_Preeta_SWE_Resume.pdf"
-          download="Anannya_Preeta_SWE_Resume.pdf"
+          href="/AnannyaPreeta_FullStackDeveloper_Resume.pdf"
+          download="AnannyaPreeta_FullStackDeveloper_Resume.pdf"
           className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-purple-800/50 transition-colors"
           onClick={(e) => e.stopPropagation()}
         >
@@ -674,7 +674,7 @@ useEffect(() => {
         </a>
       </div>
       <iframe
-        src="/Anannya_Preeta_SWE_Resume.pdf"
+        src="/AnannyaPreeta_FullStackDeveloper_Resume.pdf"
         className="flex-1 w-full"
         title="Resume"
       />
@@ -736,8 +736,8 @@ useEffect(() => {
                   Software Engineer & UI/UX Designer
                 </p>
                 <a
-                  href="/Anannya_Preeta_SWE_Resume.pdf"
-                  download="Anannya_Preeta_SWE_Resume.pdf"
+                  href="/AnannyaPreeta_FullStackDeveloper_Resume.pdf"
+                  download="AnannyaPreeta_FullStackDeveloper_Resume.pdf"
                   className="inline-flex items-center gap-2.5 px-5 py-2.5 text-xs md:text-sm font-bold font-sans tracking-wider border border-zinc-200 dark:border-zinc-800 hover:border-purple-500 dark:hover:border-purple-400 rounded-xl text-zinc-800 dark:text-zinc-200 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 shadow-md hover:shadow-purple-500/10 active:scale-95"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-purple-500 dark:text-purple-400">
