@@ -1,5 +1,8 @@
 "use client";
 
+import { FaGithub } from "react-icons/fa6";
+import StateGapCarousel from "@/components/content/StateGapCarousel";
+
 export default function Projects() {
   return (
     <section id="projects" className="projects-section">
@@ -39,24 +42,48 @@ export default function Projects() {
         </div>
 
         <h2 className="projects-heading" style={{ marginTop: '3rem', fontSize: '1.5rem' }}>Personal Works</h2>
-        <div className="projects-empty">
-          <svg
-            className="empty-icon"
-            xmlns="http://www.w3.org/2000/svg"
-            width="40"
-            height="40"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-          <p>Current projects are in active development and will be showcased here shortly.</p>
-        </div>
+        <article className="personal-project">
+          <StateGapCarousel />
+
+          <div className="personal-project-info">
+            <div className="personal-project-header">
+              <div>
+                <h3>StateGap</h3>
+                <p className="personal-project-subtitle">Docker Compose drift detector · Rust CLI</p>
+              </div>
+              <a
+                className="project-link"
+                href="https://github.com/pretzel2001/StateGap"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View StateGap on GitHub"
+                title="View on GitHub"
+              >
+                <FaGithub size={18} />
+              </a>
+            </div>
+
+            <p>
+              Docker Compose can report a container as &ldquo;up-to-date&rdquo; while it still serves stale
+              config bytes. I built StateGap in Rust to catch that: it compares declared <code>file:</code> and
+              inline <code>content:</code> configs against the live container filesystem and prints the exact
+              <code> --force-recreate</code> command needed to fix drift.
+            </p>
+
+            <ul className="personal-project-highlights">
+              <li><strong>Read-only by design</strong> — never modifies, restarts, or executes into containers.</li>
+              <li><strong>Works on distroless &amp; scratch</strong> — reads live files via the Docker Engine archive API (bollard).</li>
+              <li><strong>Zero raw-content leakage</strong> — compares SHA-256 digests, revealing diffs only with <code>--diff</code>.</li>
+              <li><strong>CI-ready</strong> — structured <code>--json</code> output, <code>--watch</code> polling, and predictable exit codes.</li>
+            </ul>
+
+            <div className="project-tags">
+              {["Rust", "Docker Engine API", "bollard", "CLI", "SHA-256", "CI/CD"].map((tag) => (
+                <span className="project-tag" key={tag}>{tag}</span>
+              ))}
+            </div>
+          </div>
+        </article>
       </div>
 
       <style jsx>{`
@@ -68,8 +95,20 @@ export default function Projects() {
         .project-card h3 { color: var(--portfolio-purple); margin-bottom: 0.5rem; font-size: 1.1rem; }
         .project-card p { color: var(--color-text-secondary); line-height: 1.6; }
 
-        .projects-empty { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 4rem 2rem; border: 1px dashed var(--color-border); border-radius: 12px; color: var(--color-text-muted); }
-        .empty-icon { color: var(--color-text-muted); }
+        .personal-project { display: flex; flex-direction: column; gap: 2rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
+        .personal-project-info { display: flex; flex-direction: column; gap: 1rem; }
+        .personal-project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .personal-project-info h3 { color: var(--portfolio-purple); margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 700; }
+        .personal-project-subtitle { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
+        .personal-project-info p { color: var(--color-text-secondary); line-height: 1.65; margin: 0; }
+        .personal-project-info code { font-size: 0.85em; padding: 0.1rem 0.3rem; border-radius: 4px; background: var(--color-surface-purple); color: var(--color-text-primary); }
+        .personal-project-highlights { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; color: var(--color-text-secondary); line-height: 1.55; }
+        .personal-project-highlights strong { color: var(--color-text-primary); }
+        .project-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 9999px; border: 1px solid var(--color-border); color: var(--color-text-primary); text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease; flex-shrink: 0; }
+        .project-link:hover { border-color: var(--portfolio-purple); color: var(--portfolio-purple); background: var(--color-surface-purple); }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .project-tag { font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.65rem; border-radius: 9999px; background: var(--color-surface-purple); color: var(--color-text-secondary); border: 1px solid var(--color-border); transition: border-color 0.2s ease, color 0.2s ease; }
+        .project-tag:hover { border-color: var(--portfolio-purple); color: var(--portfolio-purple); }
       `}</style>
     </section>
   );
