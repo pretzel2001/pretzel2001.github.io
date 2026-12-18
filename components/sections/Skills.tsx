@@ -36,7 +36,7 @@ export default function Skills() {
                       {group.description}
                     </p>
                   </div>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-purple-600/15 to-blue-500/15 text-[var(--portfolio-purple)] ring-1 ring-inset ring-[var(--color-border)]">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--portfolio-purple)]/10 text-[var(--portfolio-purple)] ring-1 ring-inset ring-[var(--color-border)]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </div>

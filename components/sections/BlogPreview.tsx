@@ -25,7 +25,7 @@ export default function BlogPreview() {
         <SectionHeading
           eyebrow="Writing"
           title="Notes from the build"
-          description="Practical write-ups from real problems — SAP integrations, .NET, and developer tooling."
+          // description="Practical write-ups from real problems — SAP integrations, .NET, and developer tooling."
         />
         <Reveal delay={80}>
           <Link
@@ -48,7 +48,7 @@ export default function BlogPreview() {
             <Reveal key={post.slug} delay={index * 90} className="h-full">
               <Link
                 href={post.permalink}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--portfolio-purple)]/40 hover:shadow-[0_24px_50px_-30px_var(--portfolio-purple)]"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--portfolio-purple)]/40"
               >
                 {post.cover ? (
                   <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg)]">
@@ -59,10 +59,9 @@ export default function BlogPreview() {
                       sizes="(max-width: 768px) 100vw, 360px"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   </div>
                 ) : (
-                  <div className="relative flex aspect-[16/9] items-center justify-center border-b border-[var(--color-border)] bg-gradient-to-br from-purple-500/10 to-blue-500/10">
+                  <div className="relative flex aspect-[16/9] items-center justify-center border-b border-[var(--color-border)] bg-[var(--color-surface-purple)]">
                     <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--portfolio-purple)]">
                       {post.tags?.[0] ?? "Writing"}
                     </span>

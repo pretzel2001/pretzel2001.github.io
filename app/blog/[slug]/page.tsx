@@ -107,7 +107,7 @@ export default async function BlogPostPage({
             <span>{profile.name}</span>
           </p>
 
-          <article className="prose prose-slate dark:prose-invert mt-10 max-w-none prose-headings:scroll-mt-24 prose-headings:font-bold prose-a:text-[var(--portfolio-purple)] prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-[var(--color-border)]">
+          <article className="prose prose-stone dark:prose-invert mt-10 max-w-none prose-headings:scroll-mt-24 prose-headings:font-bold prose-a:text-[var(--portfolio-purple)] prose-code:before:content-none prose-code:after:content-none prose-pre:border prose-pre:border-[var(--color-border)]">
             {mdxComponent({ components: { Mermaid } })}
           </article>
 
@@ -122,7 +122,7 @@ export default async function BlogPostPage({
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a
                 href={`mailto:${profile.email}`}
-                className="rounded-lg bg-gradient-to-r from-purple-600 to-blue-500 px-4 py-2 text-xs font-bold text-white"
+                className="rounded-lg bg-[var(--portfolio-accent)] px-4 py-2 text-xs font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
               >
                 Email me
               </a>

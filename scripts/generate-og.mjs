@@ -17,22 +17,22 @@ const html = `<!doctype html>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     width: 1200px; height: 630px; overflow: hidden;
-    background: #0b0d12;
-    color: #f1f5f9;
+    background: #14110f;
+    color: #f3e9d2;
     font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     position: relative;
   }
   .grid {
     position: absolute; inset: 0;
     background-image:
-      linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px);
+      linear-gradient(to right, rgba(243,233,210,0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243,233,210,0.055) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse 85% 75% at 45% 35%, #000 25%, transparent 78%);
   }
   .blob { position: absolute; border-radius: 999px; filter: blur(100px); }
-  .blob-a { width: 480px; height: 480px; background: #7c3aed; opacity: 0.34; top: -180px; right: -100px; }
-  .blob-b { width: 380px; height: 380px; background: #3b82f6; opacity: 0.25; bottom: -190px; left: -80px; }
+  .blob-a { width: 480px; height: 480px; background: #f2a93b; opacity: 0.18; top: -180px; right: -100px; }
+  .blob-b { width: 380px; height: 380px; background: #4fd1b5; opacity: 0.12; bottom: -190px; left: -80px; }
   .content {
     position: relative; z-index: 2;
     width: 100%; height: 100%;
@@ -41,41 +41,39 @@ const html = `<!doctype html>
   }
   .pill {
     display: inline-flex; align-items: center; gap: 10px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(243,233,210,0.16);
+    background: rgba(243,233,210,0.05);
     border-radius: 999px;
     padding: 9px 16px;
-    font-size: 15px; font-weight: 600; color: #cbd5e1;
+    font-size: 15px; font-weight: 600; color: #c9bbaa;
     width: fit-content;
   }
-  .dot { width: 9px; height: 9px; border-radius: 999px; background: #34d399; box-shadow: 0 0 0 5px rgba(52,211,153,0.16); }
+  .dot { width: 9px; height: 9px; border-radius: 999px; background: #4fd1b5; }
   .main { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
-  .eyebrow { font-family: Consolas, monospace; font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; color: #8b93a7; margin-bottom: 14px; }
-  h1 { font-size: 76px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; color: #f8fafc; }
+  .eyebrow { font-family: Consolas, monospace; font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; color: #a79a88; margin-bottom: 14px; }
+  h1 { font-size: 76px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; color: #f3e9d2; }
   .role {
     margin-top: 14px; font-size: 34px; font-weight: 800; letter-spacing: -0.02em;
-    background: linear-gradient(100deg, #c084fc, #60a5fa 55%, #c084fc);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    color: #f2a93b;
   }
-  .pitch { margin-top: 20px; max-width: 620px; font-size: 19px; line-height: 1.5; color: #94a3b8; }
+  .pitch { margin-top: 20px; max-width: 620px; font-size: 19px; line-height: 1.5; color: #c9bbaa; }
   .avatar-wrap { position: relative; flex-shrink: 0; width: 248px; height: 248px; }
   .avatar-ring {
     position: absolute; inset: -10px; border-radius: 40px;
-    background: linear-gradient(135deg, rgba(168,85,247,0.65), rgba(96,165,250,0.35), transparent 70%);
-    filter: blur(0.5px);
+    border: 2px solid rgba(242,169,59,0.6);
   }
   .avatar {
     position: relative; width: 248px; height: 248px; border-radius: 34px;
-    object-fit: cover; border: 1px solid rgba(255,255,255,0.18);
+    object-fit: cover; border: 1px solid rgba(243,233,210,0.18);
     box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7);
   }
   .footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .url { font-family: Consolas, monospace; font-size: 17px; color: #cbd5e1; }
-  .url strong { color: #fff; }
+  .url { font-family: Consolas, monospace; font-size: 17px; color: #c9bbaa; }
+  .url strong { color: #f3e9d2; }
   .chips { display: flex; gap: 10px; }
   .chip {
-    font-family: Consolas, monospace; font-size: 13px; font-weight: 600; color: #cbd5e1;
-    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04);
+    font-family: Consolas, monospace; font-size: 13px; font-weight: 600; color: #c9bbaa;
+    border: 1px solid rgba(243,233,210,0.16); background: rgba(243,233,210,0.05);
     border-radius: 10px; padding: 7px 12px;
   }
 </style>

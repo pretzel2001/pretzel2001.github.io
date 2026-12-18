@@ -19,7 +19,7 @@ import BootScreen from "@/components/boot/BootScreen";
 const DevDesktop = dynamic(() => import("@/components/dev/DevDesktop"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-screen w-full items-center justify-center bg-[#14131A] font-mono text-xs tracking-widest text-zinc-400">
+    <div className="flex h-screen w-full items-center justify-center bg-[var(--warm-bg)] font-mono text-xs tracking-widest text-[var(--warm-text-muted)]">
       booting desktop…
     </div>
   ),
@@ -81,6 +81,7 @@ function HomeContent() {
   const effectiveViewMode = isMobile ? "normal" : viewMode;
 
   useEffect(() => {
+    if (showBoot) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -91,12 +92,14 @@ function HomeContent() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [effectiveViewMode]);
+  }, [effectiveViewMode, showBoot]);
+
+  if (showBoot) {
+    return <BootScreen onSelect={handleBootSelect} />;
+  }
 
   return (
     <>
-      {showBoot && <BootScreen onSelect={handleBootSelect} />}
-
       {effectiveViewMode === "dev" ? (
         <main id="main-content">
           <DevDesktop setViewMode={setViewMode} />
@@ -136,7 +139,7 @@ export default function Home() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen w-full items-center justify-center bg-[#14131A] font-mono text-xs tracking-widest text-zinc-400">
+        <div className="flex h-screen w-full items-center justify-center bg-[var(--warm-bg)] font-mono text-xs tracking-widest text-[var(--warm-text-muted)]">
           loading…
         </div>
       }

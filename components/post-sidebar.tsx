@@ -2,7 +2,9 @@
 
 function scrollToHeading(url: string) {
   const el = document.querySelector(url);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  if (!el) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
 }
 
 export function PostSidebar({
@@ -16,14 +18,14 @@ export function PostSidebar({
     <aside className="hidden lg:block">
       <div className="sticky top-24 space-y-6">
         {items?.length > 0 && (
-          <nav className="p-4 border border-white/10 rounded-lg">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+          <nav className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
               On this page
             </p>
             <ul className="space-y-2">
               {items.map((item) => (
                 <li key={item.url}>
-                  <a href={item.url} className="text-sm text-muted-foreground hover:text-purple-400 block" onClick={(e) => { e.preventDefault(); scrollToHeading(item.url); }}>
+                  <a href={item.url} className="block text-sm text-[var(--color-text-secondary)] transition-colors hover:text-[var(--portfolio-purple)]" onClick={(e) => { e.preventDefault(); scrollToHeading(item.url); }}>
                     {item.title}
                   </a>
                 </li>
@@ -33,13 +35,13 @@ export function PostSidebar({
         )}
 
         {tags?.length > 0 && (
-          <div className="p-4 border border-white/10 rounded-lg">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
               Keywords
             </p>
             <div className="flex flex-wrap gap-2">
               {tags.map((tag) => (
-                <span key={tag} className="text-xs px-3 py-1 rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20">
+                <span key={tag} className="rounded-full border border-[var(--portfolio-purple)]/20 bg-[var(--portfolio-purple)]/10 px-3 py-1 text-xs text-[var(--portfolio-purple)]">
                   {tag}
                 </span>
               ))}

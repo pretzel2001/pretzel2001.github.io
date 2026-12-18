@@ -379,9 +379,9 @@ export default function StateGapCarousel() {
           width: 36px;
           height: 36px;
           border-radius: 9999px;
-          border: 1px solid rgba(255, 255, 255, 0.16);
-          background: rgba(9, 12, 20, 0.55);
-          color: #fff;
+          border: 1px solid color-mix(in srgb, var(--warm-ink-text) 18%, transparent);
+          background: color-mix(in srgb, var(--warm-ink-surface) 72%, transparent);
+          color: var(--warm-ink-text);
           cursor: pointer;
           opacity: 0;
           transition: opacity 0.2s ease, background 0.2s ease;
@@ -392,7 +392,7 @@ export default function StateGapCarousel() {
           opacity: 1;
         }
         .sg-nav:hover {
-          background: rgba(9, 12, 20, 0.8);
+          background: color-mix(in srgb, var(--warm-ink-surface) 92%, transparent);
         }
         .sg-nav-prev { left: 0.6rem; }
         .sg-nav-next { right: 0.6rem; }
@@ -405,8 +405,8 @@ export default function StateGapCarousel() {
           font-size: 0.7rem;
           font-weight: 600;
           letter-spacing: 0.06em;
-          color: #fff;
-          background: rgba(9, 12, 20, 0.55);
+          color: var(--warm-ink-text);
+          background: color-mix(in srgb, var(--warm-ink-surface) 72%, transparent);
           backdrop-filter: blur(6px);
           pointer-events: none;
         }
@@ -435,7 +435,7 @@ export default function StateGapCarousel() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(5, 7, 12, 0.94);
+          background: color-mix(in srgb, var(--warm-ink-surface) 96%, transparent);
           backdrop-filter: blur(10px);
           touch-action: none;
         }
@@ -454,7 +454,7 @@ export default function StateGapCarousel() {
           font-size: 0.8rem;
           font-weight: 600;
           letter-spacing: 0.08em;
-          color: rgba(255, 255, 255, 0.8);
+          color: color-mix(in srgb, var(--warm-ink-text) 82%, transparent);
           font-variant-numeric: tabular-nums;
         }
         .sg-lightbox-close {
@@ -465,13 +465,13 @@ export default function StateGapCarousel() {
           padding: 0;
           border: none;
           border-radius: 9999px;
-          background: rgba(255, 255, 255, 0.08);
-          color: #fff;
+          background: color-mix(in srgb, var(--warm-ink-text) 10%, transparent);
+          color: var(--warm-ink-text);
           cursor: pointer;
           transition: background 0.2s ease;
         }
         .sg-lightbox-close:hover {
-          background: rgba(255, 255, 255, 0.18);
+          background: color-mix(in srgb, var(--warm-ink-text) 20%, transparent);
         }
         .sg-lightbox-stage {
           width: 100%;
@@ -488,8 +488,8 @@ export default function StateGapCarousel() {
           aspect-ratio: 4 / 5;
           overflow: hidden;
           border-radius: 8px;
-          background: rgba(255, 255, 255, 0.04);
-          box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+          background: color-mix(in srgb, var(--warm-ink-text) 5%, transparent);
+          box-shadow: 0 24px 80px color-mix(in srgb, var(--warm-ink-shadow) 70%, transparent);
         }
         .sg-lightbox-image :global(img) {
           object-fit: contain;
@@ -507,14 +507,14 @@ export default function StateGapCarousel() {
           padding: 0;
           border: none;
           border-radius: 9999px;
-          background: rgba(255, 255, 255, 0.08);
-          color: #fff;
+          background: color-mix(in srgb, var(--warm-ink-text) 10%, transparent);
+          color: var(--warm-ink-text);
           cursor: pointer;
           transition: background 0.2s ease;
           z-index: 2;
         }
         .sg-lightbox-nav:hover {
-          background: rgba(255, 255, 255, 0.2);
+          background: color-mix(in srgb, var(--warm-ink-text) 22%, transparent);
         }
         .sg-lightbox-prev { left: 1rem; }
         .sg-lightbox-next { right: 1rem; }

@@ -21,7 +21,7 @@ export default function About() {
           <>
             Engineer by training,
             <br />
-            <span className="text-gradient">designer by instinct.</span>
+            <span className="text-[var(--portfolio-purple)]">designer by instinct.</span>
           </>
         }
       />
@@ -31,7 +31,7 @@ export default function About() {
           <p>
             I&apos;m <strong className="font-semibold text-[var(--color-text-primary)]">Anannya Preeta</strong>, a
             full-stack engineer with a design lean. I build enterprise-grade web
-            applications and data-driven systems — bridging complex backend
+            applications and data-driven systems, bridging complex backend
             architecture with interfaces that feel intuitive.
           </p>
           <p>
@@ -41,7 +41,7 @@ export default function About() {
             streamlining operational workflows through automation.
           </p>
           <p>
-            I&apos;m most at home where the back end and the interface meet —
+            I&apos;m most at home where the back end and the interface meet,
             whether that&apos;s a dealer analytics dashboard, an SAP OData
             integration, or a Rust CLI that catches configuration drift before it
             reaches production. I care about clean, maintainable code and
@@ -64,10 +64,7 @@ export default function About() {
         <Reveal delay={120}>
           <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
             <h3 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-text-primary)]">
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
+              <span className="h-2 w-2 rounded-sm bg-[var(--portfolio-purple)]" aria-hidden="true" />
               Currently
             </h3>
             <ul className="space-y-3">

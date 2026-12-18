@@ -23,13 +23,13 @@ import Contact from "@/components/sections/Contact";
 import { experience, profile } from "@/components/constants/data";
 
 const folderData = [
-  { name: "About Me", slug: "about-me", lightBg: "bg-[#8B739E]", darkBg: "dark:bg-[#523E63]", component: <About /> },
-  { name: "Work Experience", slug: "work-experience", lightBg: "bg-[#655573]", darkBg: "dark:bg-[#342B3E]", component: <Experience /> },
-  { name: "Education", slug: "education", lightBg: "bg-[#7A6B88]", darkBg: "dark:bg-[#433A4F]", component: <Education /> },
-  { name: "Skills", slug: "skills", lightBg: "bg-[#857296]", darkBg: "dark:bg-[#4A3B5C]", component: <Skills /> },
-  { name: "Projects", slug: "projects", lightBg: "bg-[#9A8AA6]", darkBg: "dark:bg-[#5E526B]", component: <Projects /> },
-  { name: "Blogs", slug: "blogs", lightBg: "bg-[#544F7C]", darkBg: "dark:bg-[#2B274F]", component: <BlogPreview /> },
-  { name: "Contact Me", slug: "contact-me", lightBg: "bg-[#3D3B63]", darkBg: "dark:bg-[#1E1D3B]", component: <Contact /> },
+  { name: "About Me", slug: "about-me", lightBg: "bg-[#E9A23B]", darkBg: "dark:bg-[#8A5A12]", component: <About /> },
+  { name: "Work Experience", slug: "work-experience", lightBg: "bg-[#D98B2B]", darkBg: "dark:bg-[#6F4510]", component: <Experience /> },
+  { name: "Education", slug: "education", lightBg: "bg-[#C97B2E]", darkBg: "dark:bg-[#5C3A12]", component: <Education /> },
+  { name: "Skills", slug: "skills", lightBg: "bg-[#B8863B]", darkBg: "dark:bg-[#4F3517]", component: <Skills /> },
+  { name: "Projects", slug: "projects", lightBg: "bg-[#A67C52]", darkBg: "dark:bg-[#3F3024]", component: <Projects /> },
+  { name: "Blogs", slug: "blogs", lightBg: "bg-[#D4A373]", darkBg: "dark:bg-[#5A4330]", component: <BlogPreview /> },
+  { name: "Contact Me", slug: "contact-me", lightBg: "bg-[#8A5A12]", darkBg: "dark:bg-[#3A2A18]", component: <Contact /> },
 ];
 
 const COMMANDS = [
@@ -97,7 +97,7 @@ const WELCOME_LINES: TerminalLine[] = [
   },
 ];
 
-const CONFETTI_COLORS = ["#a855f7", "#6366f1", "#38bdf8", "#34d399", "#fbbf24", "#f472b6"];
+const CONFETTI_COLORS = ["#F2A93B", "#4FD1B5", "#E07A5F", "#F3E9D2", "#C97B2E", "#F4C95D"];
 
 const CONFETTI_PIECES = Array.from({ length: 32 }, (_, i) => ({
   id: i,
@@ -125,31 +125,31 @@ function WelcomeCard({
 }) {
   return (
     <div className="relative flex h-full w-full items-center justify-center p-4 sm:p-8">
-      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/90 shadow-2xl backdrop-blur-xl dark:border-zinc-800 dark:bg-[#15141B]/95">
-        <div className="flex items-center justify-between border-b border-zinc-200/80 bg-zinc-100/80 px-4 py-2.5 dark:border-zinc-800 dark:bg-[#1B1A22]">
+      <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.5)]">
+        <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
-          <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+          <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
             welcome — preeta.os
           </span>
           <span className="w-10" />
         </div>
 
         <div className="p-6 sm:p-7">
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-purple-600 dark:text-purple-400">
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--portfolio-purple)]">
             {greetingText}
-            <span className="ml-0.5 inline-block h-3 w-[2px] animate-pulse bg-purple-500 align-middle" />
+            <span className="ml-0.5 inline-block h-3 w-[2px] animate-pulse bg-[var(--portfolio-accent)] align-middle" />
           </p>
-          <h2 className="font-sans text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-[1.7rem]">
+          <h2 className="font-sans text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)] sm:text-[1.7rem]">
             {profile.name}
           </h2>
-          <p className="mt-1 font-sans text-sm font-semibold text-purple-600 dark:text-purple-400">
+          <p className="mt-1 font-sans text-sm font-semibold text-[var(--portfolio-purple)]">
             {profile.role}
           </p>
-          <p className="mt-3 font-sans text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-3 font-sans text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
             {profile.shortBio}
           </p>
 
@@ -157,7 +157,7 @@ function WelcomeCard({
             {[profile.availability, profile.location, profile.timezone].map((chip) => (
               <span
                 key={chip}
-                className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-sans text-[11px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+                className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-0.5 font-sans text-[11px] font-medium text-[var(--color-text-secondary)]"
               >
                 {chip}
               </span>
@@ -168,35 +168,35 @@ function WelcomeCard({
             <button
               type="button"
               onClick={() => onOpenFolder("projects")}
-              className="rounded-xl bg-gradient-to-r from-purple-600 to-blue-500 px-4 py-2.5 font-sans text-xs font-bold text-white shadow-lg shadow-purple-500/20 transition-transform duration-200 hover:-translate-y-0.5"
+              className="rounded-xl bg-[var(--portfolio-accent)] px-4 py-2.5 font-sans text-xs font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
             >
               View my work
             </button>
             <button
               type="button"
               onClick={onOpenResume}
-              className="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 font-sans text-xs font-semibold text-zinc-800 transition-colors hover:border-purple-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5 font-sans text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--portfolio-purple)]"
             >
               Open resume
             </button>
             <button
               type="button"
               onClick={onOpenTerminal}
-              className="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 font-sans text-xs font-semibold text-zinc-800 transition-colors hover:border-emerald-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5 font-sans text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--portfolio-purple)]"
             >
               Launch terminal
             </button>
             <button
               type="button"
               onClick={onClassic}
-              className="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 font-sans text-xs font-semibold text-zinc-800 transition-colors hover:border-purple-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5 font-sans text-xs font-semibold text-[var(--color-text-primary)] transition-colors hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--portfolio-purple)]"
             >
               Classic view
             </button>
           </div>
 
-          <p className="mt-4 text-center font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-            Drag windows around · try the terminal · <kbd className="rounded border border-zinc-300 px-1 dark:border-zinc-700">sudo hire-me</kbd>
+          <p className="mt-4 text-center font-mono text-[11px] text-[var(--color-text-muted)]">
+            Drag windows around · try the terminal · <kbd className="rounded border border-[var(--color-border)] px-1">sudo hire-me</kbd>
           </p>
         </div>
       </div>
@@ -794,14 +794,12 @@ export default function DevDesktop({
 
       <section
         aria-label="Interactive developer desktop"
-        className="relative h-screen w-full select-none overflow-hidden bg-[#FAF8F5] transition-colors duration-500 dark:bg-[#14131A]"
+        className="relative h-screen w-full select-none overflow-hidden bg-[var(--color-bg)] transition-colors duration-500"
         style={{ fontFamily: "var(--font-jakarta), system-ui, sans-serif" }}
       >
         {/* Wallpaper */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="bg-grid absolute inset-0 opacity-60" />
-          <div className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-purple-500/15 blur-[100px]" />
-          <div className="absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full bg-blue-500/10 blur-[110px]" />
         </div>
 
         {/* Top-right controls */}
@@ -810,14 +808,14 @@ export default function DevDesktop({
             <button
               type="button"
               onClick={() => setViewMode("normal")}
-              className="pointer-events-auto flex items-center gap-1.5 rounded-xl border border-zinc-300/60 bg-white/70 px-3 py-2 text-xs font-bold text-zinc-700 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-purple-400 hover:text-purple-600 dark:border-zinc-700/60 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:text-purple-300"
+              className="pointer-events-auto flex items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)]/85 px-3 py-2 text-xs font-bold text-[var(--color-text-secondary)] shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--portfolio-purple)]"
             >
               Classic View
             </button>
             <button
               type="button"
               onClick={() => setTheme(isDarkMode ? "light" : "dark")}
-              className="pointer-events-auto rounded-xl border border-zinc-300/60 bg-white/70 p-2.5 text-zinc-700 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 dark:border-zinc-700/60 dark:bg-zinc-900/70 dark:text-purple-300"
+              className="pointer-events-auto rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)]/85 p-2.5 text-[var(--color-text-secondary)] shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-105 hover:text-[var(--portfolio-purple)] active:scale-95"
               aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"}
             >
               {isDarkMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
@@ -827,15 +825,15 @@ export default function DevDesktop({
 
         {/* Onboarding hint */}
         {showHint && windows.length === 0 && !isAnyWindowMaximized && (
-          <div className="pointer-events-auto absolute left-1/2 top-6 z-30 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-zinc-300/70 bg-white/80 px-3.5 py-1.5 font-mono text-[11px] text-zinc-600 shadow-sm backdrop-blur-md sm:flex dark:border-zinc-700/70 dark:bg-zinc-900/80 dark:text-zinc-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <div className="pointer-events-auto absolute left-1/2 top-6 z-30 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 font-mono text-[11px] text-[var(--color-text-secondary)] shadow-sm backdrop-blur-md sm:flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--warm-ok-strong)]" />
             Tip: click a folder, or open Terminal and type{" "}
-            <code className="rounded bg-zinc-200 px-1 dark:bg-zinc-800">help</code>
+            <code className="rounded bg-[var(--color-bg)] px-1">help</code>
             <button
               type="button"
               onClick={() => setShowHint(false)}
               aria-label="Dismiss tip"
-              className="ml-1 rounded p-0.5 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+              className="ml-1 rounded p-0.5 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
             >
               <X className="h-3 w-3" />
             </button>
@@ -850,10 +848,10 @@ export default function DevDesktop({
             className="desktop-icon group flex w-full flex-col items-center text-center"
             style={{ animationDelay: "40ms" }}
           >
-            <span className="flex h-[42px] w-[52px] items-center justify-center rounded-lg border border-zinc-700/50 bg-zinc-800 shadow-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-1 dark:bg-zinc-950">
-              <Terminal className="h-5 w-5 text-emerald-400" />
+            <span className="flex h-[42px] w-[52px] items-center justify-center rounded-lg border border-[var(--warm-ink-border)] bg-[var(--warm-ink-surface)] shadow-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-1">
+              <Terminal className="h-5 w-5 text-[var(--warm-accent)]" />
             </span>
-            <span className="mt-1.5 text-[11px] font-bold tracking-wide text-zinc-800 dark:text-zinc-100">
+            <span className="mt-1.5 text-[11px] font-bold tracking-wide text-[var(--color-text-primary)]">
               Terminal
             </span>
           </button>
@@ -864,11 +862,11 @@ export default function DevDesktop({
             className="desktop-icon group flex w-full flex-col items-center text-center"
             style={{ animationDelay: "100ms" }}
           >
-            <span className="relative flex h-[50px] w-[42px] items-center justify-center rounded-sm border border-zinc-300 bg-white shadow-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-1 dark:border-zinc-400">
-              <span className="absolute right-0 top-0 h-0 w-0 border-l-[10px] border-t-[10px] border-l-transparent border-t-zinc-200 dark:border-t-zinc-300" />
-              <FileText className="h-5 w-5 text-red-500" />
+            <span className="relative flex h-[50px] w-[42px] items-center justify-center rounded-sm border border-[#e2d5bf] bg-[#fffdf8] shadow-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:rotate-1">
+              <span className="absolute right-0 top-0 h-0 w-0 border-l-[10px] border-t-[10px] border-l-transparent border-t-[#e2d5bf]" />
+              <FileText className="h-5 w-5 text-[#8a5a12]" />
             </span>
-            <span className="mt-1.5 text-[11px] font-bold tracking-wide text-zinc-800 dark:text-zinc-100">
+            <span className="mt-1.5 text-[11px] font-bold tracking-wide text-[var(--color-text-primary)]">
               Resume
             </span>
           </button>
@@ -891,7 +889,7 @@ export default function DevDesktop({
                   className={`absolute -top-2 left-0 h-2.5 w-6 rounded-t-sm ${folder.lightBg} ${folder.darkBg}`}
                 />
               </span>
-              <span className="mt-1.5 max-w-[92px] break-words text-[11px] font-medium leading-tight tracking-wide text-zinc-800 dark:text-zinc-200">
+              <span className="mt-1.5 max-w-[92px] break-words text-[11px] font-medium leading-tight tracking-wide text-[var(--color-text-primary)]">
                 {folder.name}
               </span>
             </button>
@@ -929,7 +927,7 @@ export default function DevDesktop({
                 if (e.key === "Escape") handleMinimizeWindow(win.id, e as unknown as React.MouseEvent);
               }}
               onClick={() => focusWindow(win.id)}
-              className={`absolute flex flex-col overflow-hidden rounded-lg border border-[#2D2D37] bg-[#1E1E24] font-mono text-[#F1F1F7] shadow-2xl ${animClass} ${
+              className={`absolute flex flex-col overflow-hidden rounded-lg border border-[var(--boot-border)] bg-[var(--boot-surface)] font-mono text-[var(--boot-text)] shadow-2xl ${animClass} ${
                 win.isMaximized ? "inset-0 h-full w-full rounded-none" : "h-[380px] w-[min(640px,calc(100vw-2rem))]"
               }`}
               style={{
@@ -940,21 +938,21 @@ export default function DevDesktop({
             >
               <div
                 onMouseDown={(e) => startDragging(win.id, e, win.x, win.y)}
-                className={`flex select-none items-center justify-between border-b border-[#3E3E4F] rounded-t-lg bg-[#2D2D37] px-4 py-2 ${
+                className={`flex select-none items-center justify-between border-b border-[var(--boot-border)] rounded-t-lg bg-[#241f1a] px-4 py-2 ${
                   win.isMaximized ? "cursor-default" : "cursor-move active:cursor-grabbing"
                 }`}
               >
-                <div className="text-xs font-semibold tracking-wide text-zinc-300">
+                <div className="text-xs font-semibold tracking-wide text-[var(--boot-text-muted)]">
                   bash — preeta@dev:{currentDir}
                 </div>
                 <div className="flex items-center gap-1">
-                  <button type="button" aria-label="Minimize terminal" onClick={(e) => handleMinimizeWindow(win.id, e)} className="rounded p-1 text-zinc-400 transition-colors hover:bg-zinc-700">
+                  <button type="button" aria-label="Minimize terminal" onClick={(e) => handleMinimizeWindow(win.id, e)} className="rounded p-1 text-[var(--boot-text-muted)] transition-colors hover:bg-[#332b24]">
                     <Minus className="h-3 w-3 stroke-[2.5]" />
                   </button>
-                  <button type="button" aria-label="Maximize terminal" onClick={(e) => handleToggleMaximize(win.id, e)} className="rounded p-1 text-zinc-400 transition-colors hover:bg-zinc-700">
+                  <button type="button" aria-label="Maximize terminal" onClick={(e) => handleToggleMaximize(win.id, e)} className="rounded p-1 text-[var(--boot-text-muted)] transition-colors hover:bg-[#332b24]">
                     <Square className="h-2.5 w-2.5 stroke-[2.5]" />
                   </button>
-                  <button type="button" aria-label="Close terminal" onClick={(e) => handleCloseWindow(win.id, e)} className="rounded p-1 text-zinc-400 transition-colors hover:bg-red-600 hover:text-white">
+                  <button type="button" aria-label="Close terminal" onClick={(e) => handleCloseWindow(win.id, e)} className="rounded p-1 text-[var(--boot-text-muted)] transition-colors hover:bg-red-600 hover:text-white">
                     <X className="h-3 w-3 stroke-[2.5]" />
                   </button>
                 </div>
@@ -970,15 +968,15 @@ export default function DevDesktop({
                       line.type === "error"
                         ? "text-red-400"
                         : line.type === "input"
-                          ? "font-semibold text-emerald-400"
-                          : "italic text-purple-300"
+                          ? "font-semibold text-[var(--boot-ok)]"
+                          : "italic text-[var(--boot-text-muted)]"
                     }`}
                   >
                     {line.text}
                   </div>
                 ))}
                 <form onSubmit={handleTerminalSubmit} className="mt-2 flex w-full items-center">
-                  <span className="mr-2 select-none font-bold text-emerald-400">
+                  <span className="mr-2 select-none font-bold text-[var(--boot-ok)]">
                     preeta@dev:{currentDir}#
                   </span>
                   <input
@@ -988,7 +986,7 @@ export default function DevDesktop({
                     onChange={(e) => setTerminalInput(e.target.value)}
                     onKeyDown={handleTerminalKeyDown}
                     aria-label="Terminal command"
-                    className="flex-1 border-none bg-transparent p-0 font-mono text-[#F1F1F7] caret-purple-400 outline-none focus:ring-0"
+                    className="flex-1 border-none bg-transparent p-0 font-mono text-[var(--boot-text)] caret-[var(--boot-accent)] outline-none focus:ring-0"
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}
@@ -1007,7 +1005,7 @@ export default function DevDesktop({
                 if (e.key === "Escape") handleMinimizeWindow(win.id, e as unknown as React.MouseEvent);
               }}
               onClick={() => focusWindow(win.id)}
-              className={`absolute flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-[#FAF9F6] shadow-2xl dark:border-zinc-800/80 dark:bg-[#121115] ${animClass} ${
+              className={`absolute flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-2xl ${animClass} ${
                 win.isMaximized ? "inset-0 h-full w-full rounded-none" : "h-[min(500px,calc(100vh-8rem))] w-[min(740px,calc(100vw-1.5rem))]"
               }`}
               style={{
@@ -1018,40 +1016,40 @@ export default function DevDesktop({
             >
               <div
                 onMouseDown={(e) => startDragging(win.id, e, win.x, win.y)}
-                className={`flex select-none items-center justify-between gap-4 rounded-t-xl border-b border-zinc-200 bg-zinc-100 py-2.5 pl-4 pr-2 dark:border-zinc-800 dark:bg-[#1A191E] ${
+                className={`flex select-none items-center justify-between gap-4 rounded-t-xl border-b border-[var(--color-border)] bg-[var(--color-surface)] py-2.5 pl-4 pr-2 ${
                   win.isMaximized ? "cursor-default" : "cursor-move active:cursor-grabbing"
                 }`}
               >
-                <div className="flex max-w-[85%] flex-1 select-text items-center gap-1 truncate rounded-md border border-zinc-200/80 bg-white px-3 py-1 text-xs tracking-wide shadow-inner dark:border-zinc-800 dark:bg-[#0F0E12]">
-                  <span className="select-none text-zinc-400 dark:text-zinc-600">https://</span>
-                  <span className="font-semibold text-zinc-700 dark:text-zinc-200">preeta.dev/</span>
-                  <span className="font-bold text-purple-600 dark:text-purple-400">{win.slug ?? win.name}</span>
+                <div className="flex max-w-[85%] flex-1 select-text items-center gap-1 truncate rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1 text-xs tracking-wide shadow-inner">
+                  <span className="select-none text-[var(--color-text-muted)]">https://</span>
+                  <span className="font-semibold text-[var(--color-text-secondary)]">preeta.dev/</span>
+                  <span className="font-bold text-[var(--portfolio-purple)]">{win.slug ?? win.name}</span>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                  <button type="button" aria-label={`Minimize ${win.name}`} onClick={(e) => handleMinimizeWindow(win.id, e)} className="rounded p-1.5 text-zinc-500 transition-colors hover:bg-zinc-200 dark:text-zinc-400 dark:hover:bg-zinc-800">
+                  <button type="button" aria-label={`Minimize ${win.name}`} onClick={(e) => handleMinimizeWindow(win.id, e)} className="rounded p-1.5 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-bg)]">
                     <Minus className="h-3.5 w-3.5 stroke-[2.5]" />
                   </button>
-                  <button type="button" aria-label={`Maximize ${win.name}`} onClick={(e) => handleToggleMaximize(win.id, e)} className="rounded p-1.5 text-zinc-500 transition-colors hover:bg-zinc-200 dark:text-zinc-400 dark:hover:bg-zinc-800">
+                  <button type="button" aria-label={`Maximize ${win.name}`} onClick={(e) => handleToggleMaximize(win.id, e)} className="rounded p-1.5 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-bg)]">
                     <Square className="h-3 w-3 stroke-[2.5]" />
                   </button>
-                  <button type="button" aria-label={`Close ${win.name}`} onClick={(e) => handleCloseWindow(win.id, e)} className="rounded p-1.5 text-zinc-500 transition-colors hover:bg-red-500 hover:text-white dark:text-zinc-400">
+                  <button type="button" aria-label={`Close ${win.name}`} onClick={(e) => handleCloseWindow(win.id, e)} className="rounded p-1.5 text-[var(--color-text-muted)] transition-colors hover:bg-red-500 hover:text-white">
                     <X className="h-3.5 w-3.5 stroke-[2.5]" />
                   </button>
                 </div>
               </div>
 
-              <div className="relative flex-1 overflow-y-auto bg-white dark:bg-[#0B0A0D]">
+              <div className="relative flex-1 overflow-y-auto bg-[var(--color-bg)]">
                 {win.isResume ? (
                   <div className="flex h-full flex-col">
-                    <div className="flex flex-shrink-0 items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-2 dark:border-zinc-800 dark:bg-[#111014]">
-                      <span className="truncate font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                    <div className="flex flex-shrink-0 items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2">
+                      <span className="truncate font-mono text-xs text-[var(--color-text-muted)]">
                         {profile.resumeFileName}
                       </span>
                       <a
                         href={profile.resumeUrl}
                         download={profile.resumeFileName}
                         onClick={(e) => e.stopPropagation()}
-                        className="flex items-center gap-1.5 rounded-lg bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700 transition-colors hover:bg-purple-200 dark:bg-purple-900/40 dark:text-purple-300 dark:hover:bg-purple-800/50"
+                        className="flex items-center gap-1.5 rounded-lg bg-[var(--portfolio-accent)] px-3 py-1 text-xs font-semibold text-[var(--warm-on-accent)] transition-all hover:brightness-95"
                       >
                         <Download className="h-3 w-3" />
                         Download
@@ -1065,8 +1063,8 @@ export default function DevDesktop({
                   </div>
                 ) : win.isLoading ? (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                    <Loader2 className="h-7 w-7 animate-spin text-purple-600 dark:text-purple-400" />
-                    <p className="font-mono text-xs tracking-wider text-zinc-500 dark:text-zinc-400">
+                    <Loader2 className="h-7 w-7 animate-spin text-[var(--portfolio-purple)]" />
+                    <p className="font-mono text-xs tracking-wider text-[var(--color-text-muted)]">
                       Loading Content...
                     </p>
                   </div>
@@ -1082,7 +1080,7 @@ export default function DevDesktop({
 
         {/* Taskbar */}
         {windows.length > 0 && (
-          <div className="absolute bottom-6 left-1/2 z-[99999] flex max-w-[90vw] -translate-x-1/2 items-center gap-3 overflow-x-auto rounded-2xl border border-zinc-200/60 bg-zinc-100/90 px-4 py-2 shadow-2xl backdrop-blur-xl dark:border-zinc-800/60 dark:bg-zinc-900/90">
+          <div className="absolute bottom-6 left-1/2 z-[99999] flex max-w-[90vw] -translate-x-1/2 items-center gap-3 overflow-x-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/90 px-4 py-2 shadow-2xl backdrop-blur-xl">
             {windows.map((win) => (
               <button
                 key={win.id}
@@ -1090,13 +1088,13 @@ export default function DevDesktop({
                 onClick={() => handleRestoreWindow(win.id)}
                 className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all ${
                   win.isMinimized
-                    ? "border-transparent bg-zinc-200/40 text-zinc-400 dark:bg-zinc-800/40 dark:text-zinc-500"
-                    : "scale-105 border-zinc-200 bg-white text-zinc-800 shadow-sm dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                    ? "border-transparent bg-[var(--color-bg)]/40 text-[var(--color-text-muted)]"
+                    : "scale-105 border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-primary)] shadow-sm"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    win.isMinimized ? "bg-zinc-400 dark:bg-zinc-600" : "bg-purple-500"
+                    win.isMinimized ? "bg-[var(--color-text-muted)]" : "bg-[var(--portfolio-accent)]"
                   }`}
                 />
                 {win.name}

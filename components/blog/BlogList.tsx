@@ -57,7 +57,7 @@ export default function BlogList({ posts }: { posts: BlogCardPost[] }) {
               aria-pressed={tag === item}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 ${
                 tag === item
-                  ? "border-[var(--portfolio-purple)] bg-[var(--portfolio-purple)] text-white"
+                  ? "border-[var(--portfolio-accent)] bg-[var(--portfolio-accent)] text-[var(--warm-on-accent)]"
                   : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--color-text-primary)]"
               }`}
             >
@@ -88,7 +88,7 @@ export default function BlogList({ posts }: { posts: BlogCardPost[] }) {
             <Reveal key={post.slug} delay={index * 70} className="h-full">
               <Link
                 href={post.permalink}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--portfolio-purple)]/40 hover:shadow-[0_24px_50px_-30px_var(--portfolio-purple)]"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--portfolio-purple)]/40"
               >
                 {post.cover ? (
                   <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-bg)]">

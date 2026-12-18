@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import {
   Command,
@@ -77,9 +78,13 @@ export default function SiteNav({
           className="group flex items-center gap-2.5"
           aria-label={`${profile.name} — back to top`}
         >
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-purple-600 to-blue-500 font-sans text-sm font-extrabold text-white shadow-lg shadow-purple-500/20 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
-            AP
-          </span>
+          <Image
+            src="/preetafavicon.svg"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3 dark:invert"
+          />
           <span className="hidden text-sm font-bold tracking-tight text-[var(--color-text-primary)] sm:block">
             Anannya Preeta
           </span>
@@ -100,7 +105,7 @@ export default function SiteNav({
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-3 -bottom-0.5 h-[2px] origin-left rounded-full bg-gradient-to-r from-purple-500 to-blue-400 transition-transform duration-300 ${
+                  className={`absolute inset-x-3 -bottom-0.5 h-[2px] origin-left rounded-full bg-[var(--hero-accent)] transition-transform duration-300 ${
                     active === item.id ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -113,7 +118,7 @@ export default function SiteNav({
           <button
             type="button"
             onClick={onOpenPalette}
-            className="hidden items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--color-text-primary)] md:inline-flex"
+            className="hidden items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--color-text-secondary)] transition-colors hover:border-[var(--hero-accent)] hover:text-[var(--color-text-primary)] md:inline-flex"
             aria-label="Open command palette (Ctrl or Command + K)"
           >
             <Search className="h-3.5 w-3.5" />
@@ -126,7 +131,7 @@ export default function SiteNav({
           <button
             type="button"
             onClick={() => onSetViewMode("dev")}
-            className="hidden items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-emerald-500/50 hover:text-emerald-500 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent-strong)] sm:inline-flex"
             aria-label="Switch to Dev Mode desktop"
           >
             <Terminal className="h-3.5 w-3.5" />
@@ -153,7 +158,7 @@ export default function SiteNav({
           <a
             href={profile.resumeUrl}
             download={profile.resumeFileName}
-            className="hidden items-center gap-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-blue-500 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-purple-500/20 transition-all hover:-translate-y-0.5 hover:shadow-purple-500/35 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg bg-[var(--hero-accent)] px-3 py-2 text-xs font-bold text-[var(--hero-on-accent)] shadow-[2px_2px_0_0_var(--hero-chip-shadow)] transition-all hover:-translate-y-0.5 hover:brightness-95 sm:inline-flex"
           >
             <Download className="h-3.5 w-3.5" />
             Resume
@@ -194,7 +199,7 @@ export default function SiteNav({
             <a
               href={profile.resumeUrl}
               download={profile.resumeFileName}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-blue-500 px-3 py-2.5 text-xs font-bold text-white"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--hero-accent)] px-3 py-2.5 text-xs font-bold text-[var(--hero-on-accent)]"
             >
               <Download className="h-3.5 w-3.5" /> Download Resume
             </a>

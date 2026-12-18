@@ -8,19 +8,18 @@ export const profile = {
   email: "anannyapreeta2022@gmail.com",
   location: "Dhaka, Bangladesh",
   timezone: "UTC+6",
-  availability: "Open to full-stack roles",
+  availability: "Open to work",
   workPreference: "Remote-friendly · UTC+6",
   github: "https://github.com/pretzel2001",
   linkedin: "https://linkedin.com/in/anannyapreeta",
   resumeUrl: "/AnannyaPreeta_FullStackDeveloper_Resume.pdf",
   resumeFileName: "AnannyaPreeta_FullStackDeveloper_Resume.pdf",
   pitch:
-    "I build enterprise-grade web applications end to end — .NET and React, from API and data layer to the interface. I care about clean architecture, measurable outcomes, and details people can feel.",
+    "I build enterprise-grade web applications end to end, .NET and React, from API and data layer to the interface. I care about clean architecture, measurable outcomes, and details people can feel.",
   shortBio:
-    "Full-stack engineer with a designer's eye and systems-level rigor. I have shipped three enterprise applications in the ASP.NET Core and React ecosystem, and I build developer tooling in Rust when the problem calls for it.",
+    "Full-stack engineer with a designer's eye and systems-level rigor. I have shipped three enterprise applications in the ASP.NET Core and React ecosystem.",
   /* View-model summary of what I'm doing now — edit freely. */
   currently: [
-    "Open to full-stack engineering roles",
     "Building .NET / ASP.NET Core side projects",
     "Maintaining StateGap, a Rust CLI for Docker drift",
     "Writing about SAP, .NET and developer tooling",

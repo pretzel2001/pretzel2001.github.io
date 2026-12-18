@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useEffect,
   useRef,
   useState,
@@ -196,15 +197,17 @@ export function TextReveal({
   return (
     <Tag className={`text-reveal ${className}`}>
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="text-reveal-word">
-          <span
-            className="text-reveal-inner"
-            style={{ animationDelay: `${delay + index * 55}ms` }}
-          >
-            {word}
+        <Fragment key={`${word}-${index}`}>
+          <span className="text-reveal-word">
+            <span
+              className="text-reveal-inner"
+              style={{ animationDelay: `${delay + index * 55}ms` }}
+            >
+              {word}
+            </span>
           </span>
           {index < words.length - 1 ? " " : null}
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );

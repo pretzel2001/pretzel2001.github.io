@@ -254,7 +254,7 @@ export default function CommandPalette({
                 onClick={() => execute(command)}
                 className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                   i === index
-                    ? "bg-[var(--color-surface-purple)] text-[var(--color-text-primary)]"
+                    ? "bg-[var(--portfolio-surface-purple)] text-[var(--color-text-primary)]"
                     : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface)]"
                 }`}
               >
@@ -266,7 +266,7 @@ export default function CommandPalette({
                   }`}
                 >
                   {command.id === "email" && copied ? (
-                    <Check className="h-4 w-4 text-emerald-500" />
+                    <Check className="h-4 w-4 text-[var(--warm-ok-strong)]" />
                   ) : (
                     command.icon
                   )}

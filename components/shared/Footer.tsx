@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Terminal } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { LAST_UPDATED, navItems, profile } from "@/components/constants/data";
@@ -8,9 +9,13 @@ export default function Footer() {
     <footer className="border-t border-[var(--color-border)] py-10">
       <div className="shell flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex items-start gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-purple-600 to-blue-500 text-sm font-extrabold text-white">
-            AP
-          </span>
+          <Image
+            src="/preetafavicon.svg"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 dark:invert"
+          />
           <div>
             <p className="text-sm font-bold text-[var(--color-text-primary)]">
               {profile.name}
@@ -61,7 +66,7 @@ export default function Footer() {
           <Link
             href="/?view=dev"
             aria-label="Open Dev Mode desktop"
-            className="text-[var(--color-text-secondary)] transition-colors hover:text-emerald-500"
+            className="text-[var(--color-text-secondary)] transition-colors hover:text-[var(--warm-ok-strong)]"
           >
             <Terminal size={17} />
           </Link>

@@ -71,7 +71,7 @@ export default function Projects() {
       <SectionHeading
         eyebrow="Projects"
         title="Selected work"
-        description="Enterprise systems shipped to production, plus a developer tool built for the systems I run."
+        description="Enterprise systems and developer tools shipped to production."
       />
 
       {/* Enterprise work */}
@@ -140,10 +140,6 @@ export default function Projects() {
 
         <Reveal delay={80}>
           <article className="featured-project relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-purple-500/15 blur-3xl"
-            />
             <div className="relative grid gap-8 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-10">
               <div className="mx-auto w-full max-w-[360px]">
                 <StateGapCarousel />
@@ -151,7 +147,7 @@ export default function Projects() {
 
               <div className="flex flex-col">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--portfolio-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--warm-on-accent)]">
                     Featured · Systems
                   </span>
                   <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
@@ -222,7 +218,7 @@ export default function Projects() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/work/stategap"
-                    className="group inline-flex items-center gap-2 rounded-xl bg-[var(--color-text-primary)] px-4 py-2.5 text-xs font-bold text-[var(--color-bg)] transition-transform duration-300 hover:-translate-y-0.5"
+                    className="group inline-flex items-center gap-2 rounded-xl bg-[var(--portfolio-accent)] px-4 py-2.5 text-xs font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
                   >
                     Read the case study
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

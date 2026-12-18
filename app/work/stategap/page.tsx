@@ -67,8 +67,6 @@ export default function StateGapCaseStudy() {
     <main className="relative overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 opacity-50" />
-        <div className="absolute -right-32 -top-32 h-[26rem] w-[26rem] rounded-full bg-purple-500/15 blur-[110px]" />
-        <div className="absolute -left-32 top-1/3 h-[22rem] w-[22rem] rounded-full bg-emerald-500/10 blur-[110px]" />
       </div>
 
       <div className="shell max-w-5xl py-12 md:py-16">
@@ -82,7 +80,7 @@ export default function StateGapCaseStudy() {
 
         <header className="mt-10">
           <div className="mb-4 flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-blue-500 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--portfolio-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--warm-on-accent)]">
               Featured · Systems
             </span>
             <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
@@ -115,7 +113,7 @@ export default function StateGapCaseStudy() {
               href="https://github.com/pretzel2001/StateGap"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--color-text-primary)] px-4 py-2.5 text-xs font-bold text-[var(--color-bg)] transition-transform duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--portfolio-accent)] px-4 py-2.5 text-xs font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
             >
               <FaGithub size={15} />
               View source on GitHub
@@ -226,16 +224,16 @@ export default function StateGapCaseStudy() {
         <section className="mt-14">
           <SectionHeading eyebrow="Output" title="What it gives you back" />
           <Reveal delay={80}>
-            <div className="mt-8 overflow-hidden rounded-2xl border border-zinc-800 bg-[#14141a] shadow-xl">
-              <div className="flex items-center gap-1.5 border-b border-zinc-800 bg-[#1b1b23] px-4 py-2.5">
+            <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--boot-border)] bg-[var(--boot-surface)] shadow-xl">
+              <div className="flex items-center gap-1.5 border-b border-[var(--boot-border)] bg-[#241f1a] px-4 py-2.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                <span className="ml-2 font-mono text-[11px] text-zinc-500">
+                <span className="ml-2 font-mono text-[11px] text-[var(--boot-text-muted)]">
                   illustrative output
                 </span>
               </div>
-              <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-6 text-zinc-300">
+              <pre className="overflow-x-auto p-5 font-mono text-[12px] leading-6 text-[var(--boot-text)]">
 {`$ stategap check
 ✓ api       in sync
 ✗ worker    drift detected  (digest mismatch: inline content)
@@ -265,7 +263,7 @@ $ stategap check --json
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/#contact"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-500 px-4 py-2.5 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--portfolio-accent)] px-4 py-2.5 text-xs font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
             >
               Talk to me about it
             </Link>

@@ -39,7 +39,7 @@ export default function Education() {
       <SectionHeading
         eyebrow="Education"
         title="Academic background"
-        description="A computer science foundation with a soft spot for software engineering and cloud systems."
+       
       />
 
       <div className="mt-10 grid gap-4 md:grid-cols-[1.4fr_1fr]">
@@ -47,7 +47,7 @@ export default function Education() {
           <article className="h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-purple-600/15 to-blue-500/15 text-[var(--portfolio-purple)] ring-1 ring-inset ring-[var(--color-border)]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--portfolio-purple)]/10 text-[var(--portfolio-purple)] ring-1 ring-inset ring-[var(--color-border)]">
                   <GraduationCap className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
