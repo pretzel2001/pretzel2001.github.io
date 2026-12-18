@@ -1,115 +1,251 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowUpRight, CaseSensitive } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
+import { Reveal, TiltCard } from "@/components/motion";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 import StateGapCarousel from "@/components/content/StateGapCarousel";
+
+const enterpriseProjects = [
+  {
+    index: "01",
+    title: "Dealer Intelligence Dashboard",
+    context: "Enterprise · Berger Paints Bangladesh",
+    summary:
+      "Engineered a high-performance analytics platform for a 500+ dealer network. Leveraging ASP.NET, SQL Server and the Google Maps API, I optimized geo-spatial data processing and regional reporting.",
+    metrics: [
+      { value: "500+", label: "dealers on the platform" },
+      { value: "2 days → <30 min", label: "reporting turnaround" },
+    ],
+    tags: ["ASP.NET", "SQL Server", "Google Maps API", "Data Visualization"],
+  },
+  {
+    index: "02",
+    title: "R&D Process Log Automation",
+    context: "Enterprise · Berger Paints Bangladesh",
+    summary:
+      "Developed a custom workflow automation system to modernize R&D operations — automated job scheduling and process tracking replaced manual data entry for QA and R&D teams.",
+    metrics: [
+      { value: "10+ hrs/wk", label: "manual time reclaimed" },
+      { value: "0", label: "manual log entries left" },
+    ],
+    tags: ["ASP.NET Core", "Workflow Automation", "Scheduling", "Process Tracking"],
+  },
+  {
+    index: "03",
+    title: "Vendor Enlistment System",
+    context: "Enterprise · Berger Paints Bangladesh",
+    summary:
+      "Architected a centralized vendor onboarding platform using ASP.NET Core and SharePoint integration. Digitizing multi-stage approval workflows replaced legacy paper-based processes.",
+    metrics: [
+      { value: "~60%", label: "procurement efficiency gain" },
+      { value: "Paper → digital", label: "multi-stage approvals" },
+    ],
+    tags: ["ASP.NET Core", "SharePoint", "Workflow Digitization", "Approvals"],
+  },
+];
+
+const stateGapHighlights = [
+  {
+    title: "Read-only by design",
+    body: "Never modifies, restarts, or executes into containers.",
+  },
+  {
+    title: "Works on distroless & scratch",
+    body: "Reads live files through the Docker Engine archive API (bollard).",
+  },
+  {
+    title: "Zero raw-content leakage",
+    body: "Compares SHA-256 digests, revealing diffs only with --diff.",
+  },
+  {
+    title: "CI-ready",
+    body: "Structured --json output, --watch polling, and predictable exit codes.",
+  },
+];
 
 export default function Projects() {
   return (
-    <section id="projects" className="projects-section">
-      <div className="projects-container">
-        <span className="section-eyebrow">Projects</span>
-        <h2 className="projects-heading">Enterprise Impact</h2>
+    <section id="projects" className="scroll-mt-24 py-20 md:py-24">
+      <SectionHeading
+        eyebrow="Projects"
+        title="Selected work"
+        description="Enterprise systems and developer tools shipped to production."
+      />
 
-        <div className="project-grid">
-          {/* Dealer Intelligence Dashboard */}
-          <div className="project-card">
-            <h3>Dealer Intelligence Dashboard</h3>
-            <p>
-              Engineered a high-performance analytics platform for a 500+ dealer network. 
-              Leveraging ASP.NET, SQL Server, and Google Maps API, I optimized geo-spatial 
-              data processing, <strong>reducing regional reporting turnaround from 2 days to under 30 minutes.</strong>
-            </p>
-          </div>
-
-          {/* R&D Automation */}
-          <div className="project-card">
-            <h3>R&D Process Log Automation</h3>
-            <p>
-              Developed a custom workflow automation system to modernize R&D operations. 
-              By implementing automated job scheduling and process tracking, 
-              <strong> I eliminated manual data entry, reclaiming 10+ hours of operational time per week</strong> for QA and R&D teams.
-            </p>
-          </div>
-
-          {/* Vendor Enlistment System */}
-          <div className="project-card">
-            <h3>Vendor Enlistment System</h3>
-            <p>
-              Architected a centralized vendor onboarding platform using ASP.NET Core and SharePoint integration. 
-              The digitisation of multi-stage approval workflows <strong>boosted procurement efficiency by ~60%</strong>, replacing legacy paper-based processes.
-            </p>
-          </div>
-        </div>
-
-        <h2 className="projects-heading" style={{ marginTop: '3rem', fontSize: '1.5rem' }}>Personal Works</h2>
-        <article className="personal-project">
-          <StateGapCarousel />
-
-          <div className="personal-project-info">
-            <div className="personal-project-header">
-              <div>
-                <h3>StateGap</h3>
-                <p className="personal-project-subtitle">Docker Compose drift detector · Rust CLI</p>
+      {/* Enterprise work */}
+      <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        {enterpriseProjects.map((project, index) => (
+          <Reveal key={project.title} delay={index * 90} className="h-full">
+            <TiltCard className="flex h-full flex-col rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <span className="font-mono text-[11px] font-semibold tracking-widest text-[var(--color-text-muted)]">
+                  {project.index}
+                </span>
+                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
+                  Enterprise
+                </span>
               </div>
-              <a
-                className="project-link"
-                href="https://github.com/pretzel2001/StateGap"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="View StateGap on GitHub"
-                title="View on GitHub"
-              >
-                <FaGithub size={18} />
-              </a>
-            </div>
 
-            <p>
-              Docker Compose can report a container as &ldquo;up-to-date&rdquo; while it still serves stale
-              config bytes. I built StateGap in Rust to catch that: it compares declared <code>file:</code> and
-              inline <code>content:</code> configs against the live container filesystem and prints the exact
-              <code> --force-recreate</code> command needed to fix drift.
-            </p>
+              <h3 className="text-lg font-bold leading-snug text-[var(--color-text-primary)]">
+                {project.title}
+              </h3>
+              <p className="mt-1 text-xs font-medium text-[var(--portfolio-purple)]">
+                {project.context}
+              </p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                {project.summary}
+              </p>
 
-            <ul className="personal-project-highlights">
-              <li><strong>Read-only by design</strong> — never modifies, restarts, or executes into containers.</li>
-              <li><strong>Works on distroless &amp; scratch</strong> — reads live files via the Docker Engine archive API (bollard).</li>
-              <li><strong>Zero raw-content leakage</strong> — compares SHA-256 digests, revealing diffs only with <code>--diff</code>.</li>
-              <li><strong>CI-ready</strong> — structured <code>--json</code> output, <code>--watch</code> polling, and predictable exit codes.</li>
-            </ul>
+              <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--color-border)] pt-4">
+                {project.metrics.map((metric) => (
+                  <div key={metric.label}>
+                    <dt className="sr-only">{metric.label}</dt>
+                    <dd className="text-sm font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                      {metric.value}
+                    </dd>
+                    <dd className="mt-0.5 text-[11px] leading-snug text-[var(--color-text-muted)]">
+                      {metric.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
-            <div className="project-tags">
-              {["Rust", "Docker Engine API", "bollard", "CLI", "SHA-256", "CI/CD"].map((tag) => (
-                <span className="project-tag" key={tag}>{tag}</span>
-              ))}
-            </div>
-          </div>
-        </article>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--color-text-secondary)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </TiltCard>
+          </Reveal>
+        ))}
       </div>
 
-      <style jsx>{`
-        .projects-container { max-width: 860px; margin: 0 auto; }
-        .section-eyebrow { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--portfolio-purple); margin-bottom: 0.75rem; }
-        .projects-heading { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; color: var(--color-text-primary); margin: 0 0 2rem; }
-        
-        .project-grid { display: flex; flex-direction: column; gap: 2rem; }
-        .project-card h3 { color: var(--portfolio-purple); margin-bottom: 0.5rem; font-size: 1.1rem; }
-        .project-card p { color: var(--color-text-secondary); line-height: 1.6; }
+      {/* Personal / flagship */}
+      <div className="mt-16">
+        <Reveal>
+          <div className="mb-5 flex items-center gap-3">
+            <h3 className="text-lg font-bold text-[var(--color-text-primary)]">
+              Personal &amp; open source
+            </h3>
+            <span className="h-px flex-1 bg-[var(--color-border)]" />
+          </div>
+        </Reveal>
 
-        .personal-project { display: flex; flex-direction: column; gap: 2rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
-        .personal-project-info { display: flex; flex-direction: column; gap: 1rem; }
-        .personal-project-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-        .personal-project-info h3 { color: var(--portfolio-purple); margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 700; }
-        .personal-project-subtitle { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
-        .personal-project-info p { color: var(--color-text-secondary); line-height: 1.65; margin: 0; }
-        .personal-project-info code { font-size: 0.85em; padding: 0.1rem 0.3rem; border-radius: 4px; background: var(--color-surface-purple); color: var(--color-text-primary); }
-        .personal-project-highlights { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.45rem; color: var(--color-text-secondary); line-height: 1.55; }
-        .personal-project-highlights strong { color: var(--color-text-primary); }
-        .project-link { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 9999px; border: 1px solid var(--color-border); color: var(--color-text-primary); text-decoration: none; transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease; flex-shrink: 0; }
-        .project-link:hover { border-color: var(--portfolio-purple); color: var(--portfolio-purple); background: var(--color-surface-purple); }
-        .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .project-tag { font-size: 0.75rem; font-weight: 500; padding: 0.25rem 0.65rem; border-radius: 9999px; background: var(--color-surface-purple); color: var(--color-text-secondary); border: 1px solid var(--color-border); transition: border-color 0.2s ease, color 0.2s ease; }
-        .project-tag:hover { border-color: var(--portfolio-purple); color: var(--portfolio-purple); }
-      `}</style>
+        <Reveal delay={80}>
+          <article className="featured-project relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8">
+            <div className="relative grid gap-8 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-10">
+              <div className="mx-auto w-full max-w-[360px]">
+                <StateGapCarousel />
+              </div>
+
+              <div className="flex flex-col">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--portfolio-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--warm-on-accent)]">
+                    Featured · Systems
+                  </span>
+                  <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--color-text-muted)]">
+                    Personal project
+                  </span>
+                </div>
+
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h4 className="text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)]">
+                      StateGap
+                    </h4>
+                    <p className="mt-1 font-mono text-xs text-[var(--color-text-muted)]">
+                      Docker Compose drift detector · Rust CLI
+                    </p>
+                  </div>
+                  <a
+                    href="https://github.com/pretzel2001/StateGap"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View StateGap on GitHub"
+                    title="View on GitHub"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-text-primary)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--portfolio-purple)] hover:text-[var(--portfolio-purple)]"
+                  >
+                    <FaGithub size={18} />
+                  </a>
+                </div>
+
+                <p className="mt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                  Docker Compose can report a container as &ldquo;up-to-date&rdquo; while it
+                  still serves stale config bytes. StateGap catches that: it compares
+                  declared <code className="rounded bg-[var(--color-bg)] px-1 py-0.5 font-mono text-[0.85em] text-[var(--color-text-primary)]">file:</code> and inline{" "}
+                  <code className="rounded bg-[var(--color-bg)] px-1 py-0.5 font-mono text-[0.85em] text-[var(--color-text-primary)]">content:</code> configs against the live container
+                  filesystem and prints the exact{" "}
+                  <code className="rounded bg-[var(--color-bg)] px-1 py-0.5 font-mono text-[0.85em] text-[var(--color-text-primary)]">--force-recreate</code> command
+                  needed to fix the drift.
+                </p>
+
+                <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                  {stateGapHighlights.map((item) => (
+                    <li
+                      key={item.title}
+                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)]/60 p-3"
+                    >
+                      <p className="text-xs font-bold text-[var(--color-text-primary)]">
+                        {item.title}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                        {item.body}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {["Rust", "Docker Engine API", "bollard", "CLI", "SHA-256", "CI/CD"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--color-text-secondary)]"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link
+                    href="/work/stategap"
+                    className="group inline-flex items-center gap-2 rounded-xl bg-[var(--portfolio-accent)] px-4 py-2.5 text-xs font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
+                  >
+                    Read the case study
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+                  <a
+                    href="https://github.com/pretzel2001/StateGap"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-2.5 text-xs font-semibold text-[var(--color-text-primary)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--portfolio-purple)]/50"
+                  >
+                    <FaGithub size={14} />
+                    Source on GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
+        <Reveal delay={120}>
+          <p className="mt-5 flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
+            <CaseSensitive className="h-3.5 w-3.5" aria-hidden="true" />
+            More .NET projects are in progress — the enterprise work above is from my time at
+            Berger Paints.
+          </p>
+        </Reveal>
+      </div>
     </section>
   );
 }

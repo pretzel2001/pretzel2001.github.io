@@ -1,107 +1,113 @@
 "use client";
 
-import { useRef } from "react";
-import { useInView } from "../hooks/useInView";
+import { GraduationCap, Award } from "lucide-react";
+import { Reveal } from "@/components/motion";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const educationData = [
   {
     degree: "BSc in Computer Science & Engineering",
     institution: "Independent University, Bangladesh",
     period: "2020 – 2024",
-    cgpa: "CGPA: 3.46",
+    detail: "CGPA 3.46",
     highlights: [
-      "CSE 451: Software Engineering",
-      "CSE 490: Special Topics in Computer Science & Engineering",
-      "CSE 437: Theory of Computation & Automata",
-      "CSE 472: Cloud Computing",
+      "Software Engineering",
+      "Cloud Computing",
+      "Theory of Computation & Automata",
+      "Special Topics in CSE",
     ],
   },
   {
     degree: "A Levels",
     institution: "Academia",
     period: "2019",
-    cgpa: "",
+    detail: "",
     highlights: [],
   },
   {
     degree: "O Levels",
     institution: "Academia",
     period: "2017",
-    cgpa: "",
+    detail: "",
     highlights: [],
   },
 ];
 
 export default function Education() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { threshold: 0.1 });
-
   return (
-    <section id="education" ref={ref} className={`edu-section ${isInView ? "in-view" : ""}`}>
-      <div className="edu-container">
-        <span className="section-eyebrow">Education</span>
-        <h2 className="edu-heading">Academic background</h2>
+    <section id="education" className="scroll-mt-24 py-20 md:py-24">
+      <SectionHeading
+        eyebrow="Education"
+        title="Academic background"
+       
+      />
 
-        <div className="edu-cards">
-          {educationData.map((item, index) => (
-            <article key={index} className="edu-card" style={{ transitionDelay: `${index * 0.1}s` }}>
-              <div className="edu-marker-wrapper">
-                <div className="edu-dot" aria-hidden="true" />
-              </div>
-
-              <div className="edu-card-body">
-                <div className="edu-header">
-                  <div className="edu-info">
-                    <h3 className="edu-degree">{item.degree}</h3>
-                    <p className="edu-institution">{item.institution}</p>
-                  </div>
-                  <div className="edu-meta">
-                    <span className="edu-period">{item.period}</span>
-                    {item.cgpa && <span className="edu-cgpa">{item.cgpa}</span>}
-                  </div>
+      <div className="mt-10 grid gap-4 md:grid-cols-[1.4fr_1fr]">
+        <Reveal>
+          <article className="h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-7">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--portfolio-purple)]/10 text-[var(--portfolio-purple)] ring-1 ring-inset ring-[var(--color-border)]">
+                  <GraduationCap className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold leading-snug text-[var(--color-text-primary)]">
+                    {educationData[0].degree}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[var(--portfolio-purple)]">
+                    {educationData[0].institution}
+                  </p>
                 </div>
-
-                {item.highlights.length > 0 && (
-                  <ul className="edu-courses">
-                    {item.highlights.map((course, i) => (
-                      <li key={i} className="edu-course-tag">{course}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
+              <div className="flex flex-col items-end gap-1.5">
+                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1 font-mono text-[11px] text-[var(--color-text-secondary)]">
+                  {educationData[0].period}
+                </span>
+                <span className="text-xs font-semibold text-[var(--portfolio-purple)]">
+                  {educationData[0].detail}
+                </span>
+              </div>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {educationData[0].highlights.map((course) => (
+                <span
+                  key={course}
+                  className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-text-secondary)]"
+                >
+                  {course}
+                </span>
+              ))}
+            </div>
+          </article>
+        </Reveal>
 
-      <style jsx>{`
-        .edu-section { font-family: var(--font-sans), sans-serif; padding: 7rem 1.5rem; opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
-        .edu-section.in-view { opacity: 1; transform: none; }
-        .edu-container { max-width: 860px; margin: 0 auto; }
-        .section-eyebrow { display: block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent, #4f8ef7); margin-bottom: 0.75rem; }
-        .edu-heading { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; color: var(--color-text-primary, #0f172a); margin: 0 0 3rem; }
-        
-        .edu-cards { display: flex; flex-direction: column; gap: 0; position: relative; }
-        .edu-cards::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 0; width: 1px; background: var(--color-border, #e2e8f0); z-index: 1; }
-        .edu-card { display: flex; gap: 1.25rem; margin-bottom: 2.25rem; position: relative; }
-        
-        .edu-marker-wrapper { flex-shrink: 0; width: 15px; display: flex; justify-content: center; }
-        .edu-dot { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--color-accent, #4f8ef7); background: var(--background, #fff); margin-top: 3px; position: relative; z-index: 2; }
-        
-        /* Body and Header alignment */
-        .edu-card-body { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
-        .edu-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; width: 100%; }
-        .edu-info { flex: 1; min-width: 0; }
-        .edu-meta { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; flex-shrink: 0; }
-        
-        .edu-degree { font-size: 0.975rem; font-weight: 600; color: var(--color-text-primary, #0f172a); margin: 0; }
-        .edu-institution { display: block; font-size: 0.8rem; color: var(--color-accent, #4f8ef7); margin: 0; }
-        .edu-period { font-size: 0.75rem; color: var(--color-text-muted, #94a3b8); }
-        .edu-cgpa { font-size: 0.75rem; font-weight: 600; color: var(--color-accent, #4f8ef7); margin-top: 2px; }
-        
-        .edu-courses { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .edu-course-tag { font-size: 0.7rem; font-weight: 500; color: var(--color-text-secondary, #475569); background: var(--color-surface, #f1f5f9); border: 1px solid var(--color-border, #e2e8f0); border-radius: 4px; padding: 0.2rem 0.6rem; letter-spacing: 0.02em; }
-      `}</style>
+        <Reveal delay={110}>
+          <div className="flex h-full flex-col justify-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+            <span className="mb-1 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+              <Award className="h-3.5 w-3.5" aria-hidden="true" />
+              Schooling
+            </span>
+            {educationData.slice(1).map((item) => (
+              <div
+                key={item.degree}
+                className="flex items-center justify-between gap-4 border-b border-[var(--color-border)] pb-3 last:border-b-0 last:pb-0"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-[var(--color-text-primary)]">
+                    {item.degree}
+                  </p>
+                  <p className="text-xs text-[var(--color-text-secondary)]">
+                    {item.institution}
+                  </p>
+                </div>
+                <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                  {item.period}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

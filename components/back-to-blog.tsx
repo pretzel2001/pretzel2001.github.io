@@ -1,28 +1,16 @@
-'use client';
+"use client";
 
-import { Suspense } from 'react';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-
-function BackToBlogInner() {
-  const searchParams = useSearchParams();
-  const view = searchParams.get('view') || (typeof window !== 'undefined' ? sessionStorage.getItem('viewMode') : null);
-  const backHref = view === 'dev' ? '/?view=dev#blogs' : '/?view=normal#blogs';
-
-  return (
-    <Link
-      href={backHref}
-      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
-    >
-      ← Back to blog
-    </Link>
-  );
-}
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export function BackToBlog() {
   return (
-    <Suspense fallback={<div className="mb-8 h-5" />}>
-      <BackToBlogInner />
-    </Suspense>
+    <Link
+      href="/blog"
+      className="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--portfolio-purple)]"
+    >
+      <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
+      Back to blog
+    </Link>
   );
 }

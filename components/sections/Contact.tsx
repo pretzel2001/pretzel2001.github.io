@@ -1,119 +1,124 @@
 "use client";
 
-import { useRef } from "react";
-import { useInView } from "../hooks/useInView";
-import { contactStyles } from "../styles/contact.styles";
-
-const contactLinks = [
-  {
-    label: "Email",
-    href: "mailto:anannyapreeta2022@gmail.com",
-    ariaLabel: "Send me an email",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-      </svg>
-    ),
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/anannyapreeta",
-    ariaLabel: "Visit my LinkedIn profile",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-        <rect x="2" y="9" width="4" height="12" />
-        <circle cx="4" cy="4" r="2" />
-      </svg>
-    ),
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/pretzel2001",
-    ariaLabel: "Visit my GitHub profile",
-    icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-        <path d="M9 18c-4.51 2-5-2-7-2" />
-      </svg>
-    ),
-  },
-];
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { Reveal } from "@/components/motion";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { profile } from "@/components/constants/data";
 
 export default function Contact() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { threshold: 0.15 });
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard
+      ?.writeText(profile.email)
+      .then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      })
+      .catch(() => undefined);
+  };
 
   return (
-    <section
-      id="contact"
-      ref={ref}
-      className={`contact-section ${isInView ? "in-view" : ""}`}
-    >
-      <div className="contact-container">
-        <span className="section-eyebrow">Contact</span>
-        <h2 className="contact-heading">Let's talk</h2>
-        <p className="contact-subtext">
-          Whether it is a project, an opportunity, or just a hello — my inbox is
-          open.
-        </p>
+    <section id="contact" className="scroll-mt-24 py-20 md:py-24">
+      <div className="contact-panel relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-7 sm:p-10 md:p-12">
+        <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <SectionHeading
+              eyebrow="Contact"
+              title={
+                <>
+                  Let&apos;s build something
+                  <br />
+                  <span className="text-[var(--portfolio-purple)]">worth shipping.</span>
+                </>
+              }
+              description="Whether it's a full-stack role, a product idea, or just a hello, my inbox is open. I usually reply within a day."
+            />
+          </div>
 
-        <ul className="contact-links" role="list">
-          {contactLinks.map((link) => (
-            <li key={link.label} className="contact-link-item">
+          <Reveal delay={140}>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--portfolio-purple)]/10 text-[var(--portfolio-purple)]">
+                  <Mail className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--color-text-muted)]">
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="block truncate text-sm font-semibold text-[var(--color-text-primary)] transition-colors hover:text-[var(--portfolio-purple)]"
+                  >
+                    {profile.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 py-2 text-xs font-semibold text-[var(--color-text-secondary)] transition-all hover:border-[var(--portfolio-purple)]/50 hover:text-[var(--portfolio-purple)]"
+                  aria-label={copied ? "Email copied" : "Copy email address"}
+                >
+                  {copied ? <Check className="h-3.5 w-3.5 text-[var(--warm-ok-strong)]" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--portfolio-purple)]/40"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--portfolio-purple)]/10 text-[var(--portfolio-purple)] ring-1 ring-inset ring-[var(--color-border)]">
+                    <FaLinkedin size={18} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-[var(--color-text-primary)]">
+                      LinkedIn
+                    </span>
+                    <span className="block truncate text-xs text-[var(--color-text-muted)]">
+                      in/anannyapreeta
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[var(--color-text-muted)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </a>
+
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--portfolio-purple)]/40"
+                >
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--color-surface)] text-[var(--color-text-primary)] ring-1 ring-inset ring-[var(--color-border)]">
+                    <FaGithub size={18} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-[var(--color-text-primary)]">
+                      GitHub
+                    </span>
+                    <span className="block truncate text-xs text-[var(--color-text-muted)]">
+                      @pretzel2001
+                    </span>
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[var(--color-text-muted)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </a>
+              </div>
+
               <a
-                href={link.href}
-                aria-label={link.ariaLabel}
-                className="contact-link"
-                target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                rel={
-                  link.href.startsWith("mailto")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
+                href={`mailto:${profile.email}?subject=Let%27s%20work%20together`}
+                className="group flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--portfolio-accent)] px-5 py-3.5 text-sm font-bold text-[var(--warm-on-accent)] shadow-[3px_3px_0_0_var(--warm-ink-shadow)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-95"
               >
-                {link.icon}
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Say hello
               </a>
-            </li>
-          ))}
-        </ul>
+            </div>
+          </Reveal>
+        </div>
       </div>
-
-      <style jsx global>{contactStyles}</style>
     </section>
   );
 }
