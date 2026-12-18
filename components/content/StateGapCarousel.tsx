@@ -3,14 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const SLIDES = [
   {
@@ -38,12 +31,6 @@ const SLIDES = [
 const AUTOPLAY_MS = 5000;
 const SWIPE_THRESHOLD = 50;
 const CLICK_THRESHOLD = 8;
-const MIN_ZOOM = 1;
-const MAX_ZOOM = 4;
-const ZOOM_STEP = 0.5;
-
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value));
 
 export default function StateGapCarousel() {
   const [index, setIndex] = useState(0);
@@ -54,25 +41,12 @@ export default function StateGapCarousel() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
-  const [lightboxZoom, setLightboxZoom] = useState(MIN_ZOOM);
-  const [lightboxPan, setLightboxPan] = useState({ x: 0, y: 0 });
-  const [isLightboxPanning, setIsLightboxPanning] = useState(false);
 
   const dragState = useRef<{
     pointerId: number;
     startX: number;
     startY: number;
   } | null>(null);
-
-  const lightboxPanRef = useRef<{
-    pointerId: number;
-    startX: number;
-    startY: number;
-    startPanX: number;
-    startPanY: number;
-  } | null>(null);
-
-  const lightboxImageRef = useRef<HTMLDivElement>(null);
 
   const goTo = (next: number) => {
     setIndex((next + SLIDES.length) % SLIDES.length);
@@ -81,38 +55,16 @@ export default function StateGapCarousel() {
   const next = () => goTo(index + 1);
   const prev = () => goTo(index - 1);
 
-  const resetLightboxView = () => {
-    setLightboxZoom(MIN_ZOOM);
-    setLightboxPan({ x: 0, y: 0 });
-  };
-
   const openLightbox = () => {
-    resetLightboxView();
     setIsLightboxOpen(true);
   };
 
   const closeLightbox = () => {
     setIsLightboxOpen(false);
-    setIsLightboxPanning(false);
-    lightboxPanRef.current = null;
-  };
-
-  const clampLightboxPan = (x: number, y: number, level: number) => {
-    const rect = lightboxImageRef.current?.getBoundingClientRect();
-    const maxX = rect ? (rect.width * (level - 1)) / 2 : 0;
-    const maxY = rect ? (rect.height * (level - 1)) / 2 : 0;
-    return { x: clamp(x, -maxX, maxX), y: clamp(y, -maxY, maxY) };
-  };
-
-  const changeLightboxZoom = (level: number) => {
-    const clamped = clamp(Math.round(level * 10) / 10, MIN_ZOOM, MAX_ZOOM);
-    setLightboxZoom(clamped);
-    setLightboxPan((current) => clampLightboxPan(current.x, current.y, clamped));
   };
 
   const lightboxGoTo = (direction: number) => {
     setIndex((current) => (current + direction + SLIDES.length) % SLIDES.length);
-    resetLightboxView();
   };
 
   useEffect(() => {
@@ -143,8 +95,6 @@ export default function StateGapCarousel() {
 
     const step = (direction: number) => {
       setIndex((current) => (current + direction + SLIDES.length) % SLIDES.length);
-      setLightboxZoom(MIN_ZOOM);
-      setLightboxPan({ x: 0, y: 0 });
     };
 
     const handleKey = (event: KeyboardEvent) => {
@@ -156,14 +106,6 @@ export default function StateGapCarousel() {
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         step(-1);
-      } else if (event.key === "+" || event.key === "=") {
-        event.preventDefault();
-        setLightboxZoom((current) => clamp(current + ZOOM_STEP, MIN_ZOOM, MAX_ZOOM));
-      } else if (event.key === "-") {
-        event.preventDefault();
-        setLightboxZoom((current) => clamp(current - ZOOM_STEP, MIN_ZOOM, MAX_ZOOM));
-      } else if (event.key === "0") {
-        resetLightboxView();
       }
     };
 
@@ -225,41 +167,6 @@ export default function StateGapCarousel() {
       event.preventDefault();
       openLightbox();
     }
-  };
-
-  const handleLightboxPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (lightboxZoom <= MIN_ZOOM) return;
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    lightboxPanRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      startPanX: lightboxPan.x,
-      startPanY: lightboxPan.y,
-    };
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setIsLightboxPanning(true);
-  };
-
-  const handleLightboxPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const pan = lightboxPanRef.current;
-    if (!pan || pan.pointerId !== event.pointerId) return;
-    const dx = event.clientX - pan.startX;
-    const dy = event.clientY - pan.startY;
-    setLightboxPan(clampLightboxPan(pan.startPanX + dx, pan.startPanY + dy, lightboxZoom));
-  };
-
-  const endLightboxPan = (event: React.PointerEvent<HTMLDivElement>) => {
-    const pan = lightboxPanRef.current;
-    if (!pan || pan.pointerId !== event.pointerId) return;
-    lightboxPanRef.current = null;
-    setIsLightboxPanning(false);
-  };
-
-  const handleLightboxWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    event.preventDefault();
-    const direction = event.deltaY < 0 ? 1 : -1;
-    changeLightboxZoom(lightboxZoom + direction * ZOOM_STEP);
   };
 
   return (
@@ -388,15 +295,7 @@ export default function StateGapCarousel() {
               className="sg-lightbox-stage"
               onClick={(event) => event.stopPropagation()}
             >
-              <div
-                ref={lightboxImageRef}
-                className={`sg-lightbox-image ${lightboxZoom > MIN_ZOOM ? "is-zoomable" : ""}`}
-                onPointerDown={handleLightboxPointerDown}
-                onPointerMove={handleLightboxPointerMove}
-                onPointerUp={endLightboxPan}
-                onPointerCancel={endLightboxPan}
-                onWheel={handleLightboxWheel}
-              >
+              <div className="sg-lightbox-image">
                 <Image
                   src={SLIDES[index].src}
                   alt={SLIDES[index].alt}
@@ -404,10 +303,6 @@ export default function StateGapCarousel() {
                   sizes="90vw"
                   draggable={false}
                   priority
-                  style={{
-                    transform: `translate3d(${lightboxPan.x}px, ${lightboxPan.y}px, 0) scale(${lightboxZoom})`,
-                    transition: isLightboxPanning ? "none" : "transform 0.22s ease",
-                  }}
                 />
               </div>
             </div>
@@ -423,45 +318,6 @@ export default function StateGapCarousel() {
             >
               <ChevronRight size={26} />
             </button>
-
-            <div
-              className="sg-lightbox-controls"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="sg-lightbox-button"
-                onClick={() => changeLightboxZoom(lightboxZoom - ZOOM_STEP)}
-                disabled={lightboxZoom <= MIN_ZOOM}
-                aria-label="Zoom out"
-                title="Zoom out"
-              >
-                <ZoomOut size={18} />
-              </button>
-              <span className="sg-lightbox-level" aria-live="polite">
-                {Math.round(lightboxZoom * 100)}%
-              </span>
-              <button
-                type="button"
-                className="sg-lightbox-button"
-                onClick={() => changeLightboxZoom(lightboxZoom + ZOOM_STEP)}
-                disabled={lightboxZoom >= MAX_ZOOM}
-                aria-label="Zoom in"
-                title="Zoom in"
-              >
-                <ZoomIn size={18} />
-              </button>
-              <button
-                type="button"
-                className="sg-lightbox-button"
-                onClick={resetLightboxView}
-                disabled={lightboxZoom <= MIN_ZOOM}
-                aria-label="Reset zoom"
-                title="Reset zoom"
-              >
-                <RotateCcw size={18} />
-              </button>
-            </div>
           </div>,
           document.body
         )}
@@ -575,7 +431,7 @@ export default function StateGapCarousel() {
         .sg-lightbox {
           position: fixed;
           inset: 0;
-          z-index: 1000;
+          z-index: 10000;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -634,13 +490,6 @@ export default function StateGapCarousel() {
           border-radius: 8px;
           background: rgba(255, 255, 255, 0.04);
           box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-          touch-action: none;
-        }
-        .sg-lightbox-image.is-zoomable {
-          cursor: grab;
-        }
-        .sg-lightbox-image.is-zoomable:active {
-          cursor: grabbing;
         }
         .sg-lightbox-image :global(img) {
           object-fit: contain;
@@ -669,50 +518,6 @@ export default function StateGapCarousel() {
         }
         .sg-lightbox-prev { left: 1rem; }
         .sg-lightbox-next { right: 1rem; }
-        .sg-lightbox-controls {
-          position: absolute;
-          bottom: 1.25rem;
-          left: 50%;
-          transform: translateX(-50%);
-          display: flex;
-          align-items: center;
-          gap: 0.25rem;
-          padding: 0.3rem;
-          border-radius: 9999px;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          background: rgba(255, 255, 255, 0.08);
-          backdrop-filter: blur(10px);
-          z-index: 2;
-        }
-        .sg-lightbox-button {
-          display: grid;
-          place-items: center;
-          width: 34px;
-          height: 34px;
-          padding: 0;
-          border: none;
-          border-radius: 9999px;
-          background: transparent;
-          color: #fff;
-          cursor: pointer;
-          transition: background 0.2s ease, opacity 0.2s ease;
-        }
-        .sg-lightbox-button:hover:not(:disabled) {
-          background: rgba(255, 255, 255, 0.16);
-        }
-        .sg-lightbox-button:disabled {
-          opacity: 0.35;
-          cursor: not-allowed;
-        }
-        .sg-lightbox-level {
-          min-width: 44px;
-          text-align: center;
-          font-size: 0.75rem;
-          font-weight: 600;
-          letter-spacing: 0.04em;
-          color: #fff;
-          font-variant-numeric: tabular-nums;
-        }
         @media (max-width: 640px) {
           .sg-nav { opacity: 1; }
           .sg-lightbox-stage { padding: 3.5rem 3.5rem 5rem; }
