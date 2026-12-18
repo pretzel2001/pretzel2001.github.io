@@ -22,6 +22,7 @@ export default defineConfig({
           title: s.string(),
           description: s.string(),
           date: s.isodate(),
+          readingTime: s.number().optional(),
           isPublished: s.boolean().default(true),
           cover: s.image().optional(),
           tags: s.array(s.string()).default([]),

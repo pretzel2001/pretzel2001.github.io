@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,10 +6,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Override default Tailwind variables with our imported Google Fonts */
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-jakarta), system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -53,6 +51,7 @@
 
   /* Portfolio design tokens exposed to Tailwind */
   --color-portfolio-accent: var(--portfolio-accent);
+  --color-portfolio-purple: var(--portfolio-purple);
   --color-portfolio-text-primary: var(--portfolio-text-primary);
   --color-portfolio-text-secondary: var(--portfolio-text-secondary);
   --color-portfolio-text-muted: var(--portfolio-text-muted);
@@ -64,7 +63,6 @@
    LIGHT MODE
    ════════════════════════════════════════ */
 :root {
-  /* shadcn tokens */
   --background: oklch(1 0 0);
   --foreground: oklch(0.147 0.004 49.3);
   --card: oklch(1 0 0);
@@ -99,32 +97,30 @@
   --sidebar-ring: oklch(0.714 0.014 41.2);
 
   /* Portfolio semantic tokens (light) */
-  --portfolio-purple: #9333ea; 
+  --portfolio-purple: #7c3aed;
   --portfolio-accent: #4f8ef7;
-  --portfolio-text-primary:   #0f172a;
+  --portfolio-text-primary: #0f172a;
   --portfolio-text-secondary: #475569;
-  --portfolio-text-muted:     #94a3b8;
-  --portfolio-surface:        #f8fafc;
-  --portfolio-border:         #e2e8f0;
-  --portfolio-surface-purple: #f5f3ff; 
+  --portfolio-text-muted: #64748b;
+  --portfolio-surface: #f8fafc;
+  --portfolio-border: #e2e8f0;
+  --portfolio-surface-purple: #f5f3ff;
   --portfolio-border-purple: #ddd6fe;
 
-  /* Shorthand aliases used by styled-jsx components */
-  /* Update these inside :root AND .dark blocks */
---color-accent: var(--portfolio-purple); 
-  --color-text-primary:   var(--portfolio-text-primary);
+  /* Shorthand aliases */
+  --color-accent: var(--portfolio-purple);
+  --color-text-primary: var(--portfolio-text-primary);
   --color-text-secondary: var(--portfolio-text-secondary);
-  --color-text-muted:     var(--portfolio-text-muted);
-  --color-surface:        var(--portfolio-surface);
-  --color-border:         var(--portfolio-border);
-  --color-bg:             #ffffff;
+  --color-text-muted: var(--portfolio-text-muted);
+  --color-surface: var(--portfolio-surface);
+  --color-border: var(--portfolio-border);
+  --color-bg: #ffffff;
 }
 
 /* ════════════════════════════════════════
    DARK MODE
    ════════════════════════════════════════ */
 .dark {
-  /* shadcn tokens */
   --background: oklch(0.147 0.004 49.3);
   --foreground: oklch(0.986 0.002 67.8);
   --card: oklch(0.214 0.009 43.1);
@@ -152,31 +148,30 @@
   --sidebar-foreground: oklch(0.986 0.002 67.8);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.986 0.002 67.8);
-  --sidebar-accent: oklch(0.268 0.011 36.5);
+  --sidebar-accent: oklch(0.214 0.009 43.1);
   --sidebar-accent-foreground: oklch(0.986 0.002 67.8);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.547 0.021 43.1);
 
   /* Portfolio semantic tokens (dark) */
-  --portfolio-purple: #c084fc; 
+  --portfolio-purple: #c084fc;
   --portfolio-accent: #6aa3f8;
-  --portfolio-text-primary:   #f1f5f9;
+  --portfolio-text-primary: #f1f5f9;
   --portfolio-text-secondary: #94a3b8;
-  --portfolio-text-muted:     #64748b;
-  --portfolio-surface:        #1e293b;
-  --portfolio-border:         #334155;
-  --portfolio-surface-purple: #2e1065; 
-  --portfolio-border-purple: #581c87;  
+  --portfolio-text-muted: #7c8aa0;
+  --portfolio-surface: #161b26;
+  --portfolio-border: #2b3444;
+  --portfolio-surface-purple: #241b3d;
+  --portfolio-border-purple: #4c1d95;
 
   /* Shorthand aliases */
-  /* Update these inside :root AND .dark blocks */
---color-accent: var(--portfolio-purple); 
-  --color-text-primary:   var(--portfolio-text-primary);
+  --color-accent: var(--portfolio-purple);
+  --color-text-primary: var(--portfolio-text-primary);
   --color-text-secondary: var(--portfolio-text-secondary);
-  --color-text-muted:     var(--portfolio-text-muted);
-  --color-surface:        var(--portfolio-surface);
-  --color-border:         var(--portfolio-border);
-  --color-bg:             #0f172a;
+  --color-text-muted: var(--portfolio-text-muted);
+  --color-surface: var(--portfolio-surface);
+  --color-border: var(--portfolio-border);
+  --color-bg: #0b0d12;
 }
 
 /* ════════════════════════════════════════
@@ -187,12 +182,9 @@
     @apply border-border outline-ring/50;
   }
 
-  
   html {
-    @apply font-sans;
-    font-family: var(--font-sans);
-    /* scroll-behavior: smooth; */
-    scroll-padding-top: 72px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
     height: auto;
     min-height: 100%;
     overflow-x: hidden;
@@ -200,31 +192,254 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans; /* Ensures Plus Jakarta Sans maps everywhere */
+    @apply bg-background text-foreground font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
     height: auto;
     min-height: 100%;
   }
 
-  body > div, 
+  body > div,
   main,
   div[__next] {
     height: auto !important;
-    min-height: none !important;
+    min-height: 0 !important;
     max-height: none !important;
     overflow: visible !important;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-    }
+  ::selection {
+    background: color-mix(in srgb, var(--portfolio-purple) 28%, transparent);
+    color: var(--color-text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--portfolio-purple);
+    outline-offset: 3px;
+  }
+}
+
+/* ════════════════════════════════════════
+   PORTFOLIO UTILITIES
+   ════════════════════════════════════════ */
+.shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--portfolio-purple);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.section-title {
+  font-size: clamp(1.65rem, 3.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.section-lead {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.text-gradient {
+  background: linear-gradient(110deg, var(--portfolio-purple), var(--portfolio-accent) 55%, var(--portfolio-purple));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-text-primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-text-primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+}
+
+/* ── Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Text reveal ── */
+.text-reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.text-reveal-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: wordUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Tilt + spotlight ── */
+.tilt-card {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--portfolio-purple) 16%, transparent),
+    transparent 65%
+  );
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Magnetic ── */
+.magnetic {
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* ── Keyframes ── */
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes wordUp {
+  to { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+
+@keyframes blobDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(4%, -4%, 0) scale(1.06); }
+  66% { transform: translate3d(-3%, 3%, 0) scale(0.96); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes drawLine {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--confetti-x, 0px), 100vh, 0) rotate(var(--confetti-rot, 540deg)); opacity: 0; }
+}
+
+/* ════════════════════════════════════════
+   REDUCED MOTION
+   ════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .text-reveal-inner {
+    transform: none;
+    animation: none;
+  }
+  .tilt-card {
+    transform: none;
   }
 }

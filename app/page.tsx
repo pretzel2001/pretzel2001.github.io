@@ -1,30 +1,55 @@
 "use client";
-import { useState, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+
+import { Suspense, useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
+import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
+import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import BlogPreview from "@/components/sections/BlogPreview";
 import Contact from "@/components/sections/Contact";
+import SiteNav from "@/components/shared/SiteNav";
+import Footer from "@/components/shared/Footer";
+import CommandPalette from "@/components/shared/CommandPalette";
+import BootScreen from "@/components/boot/BootScreen";
 
-const Hero = dynamic(() => import("@/components/sections/Hero"), {
+const DevDesktop = dynamic(() => import("@/components/dev/DevDesktop"), {
   ssr: false,
+  loading: () => (
+    <div className="flex h-screen w-full items-center justify-center bg-[#14131A] font-mono text-xs tracking-widest text-zinc-400">
+      booting desktop…
+    </div>
+  ),
 });
 
 const MOBILE_BREAKPOINT = 768;
 
+const noopSubscribe = () => () => {};
+const getStoredView = () => sessionStorage.getItem("viewMode");
+const getBootShown = () => sessionStorage.getItem("bootShown");
+const getServerNull = () => null;
+
 function HomeContent() {
   const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const paramView = searchParams.get("view");
-  const initialView = paramView === "dev" || paramView === "normal" ? paramView : "dev";
-
-  const [viewMode, setViewModeState] = useState<"dev" | "normal">(initialView);
   const [isMobile, setIsMobile] = useState(false);
+  const [bootDismissed, setBootDismissed] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const storedView = useSyncExternalStore(noopSubscribe, getStoredView, getServerNull);
+  const bootShown = useSyncExternalStore(noopSubscribe, getBootShown, getServerNull);
+  const viewParam = searchParams.get("view");
+  const viewMode: "normal" | "dev" =
+    viewParam === "dev" || viewParam === "normal"
+      ? viewParam
+      : storedView === "dev"
+        ? "dev"
+        : "normal";
+  const showBoot = !bootDismissed && !viewParam && !bootShown;
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
@@ -33,64 +58,89 @@ function HomeContent() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  useEffect(() => {
-    sessionStorage.setItem("viewMode", initialView);
-  }, [initialView]);
+  const setViewMode = useCallback(
+    (mode: "normal" | "dev") => {
+      sessionStorage.setItem("viewMode", mode);
+      sessionStorage.setItem("bootShown", "1");
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("view", mode);
+      router.replace(`/?${params.toString()}`, { scroll: false });
+      setPaletteOpen(false);
+    },
+    [router, searchParams]
+  );
 
-  const setViewMode = (mode: "dev" | "normal") => {
-    setViewModeState(mode);
-    sessionStorage.setItem("viewMode", mode);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("view", mode);
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
-  };
+  const handleBootSelect = useCallback(
+    (mode: "normal" | "dev") => {
+      setBootDismissed(true);
+      setViewMode(mode);
+    },
+    [setViewMode]
+  );
 
   const effectiveViewMode = isMobile ? "normal" : viewMode;
 
-  return (
-    <main className="portfolio-wrapper">
-      <Hero viewMode={effectiveViewMode} setViewMode={setViewMode} isMobile={isMobile} />
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (effectiveViewMode === "normal") {
+          setPaletteOpen((open) => !open);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [effectiveViewMode]);
 
-      {effectiveViewMode === "normal" && (
-        <div className="animate-[fadeIn_0.5s_ease-out] w-full max-w-3xl mx-auto px-6 md:px-0 flex flex-col gap-24 select-text">
-          <section id="about" className="border-t border-zinc-200/50 dark:border-zinc-800/50 pt-12">
-            <About />
-          </section>
-          <section id="experience" className="border-t border-zinc-200/50 dark:border-zinc-800/50 pt-12">
-            <Experience />
-          </section>
-          <section id="education" className="border-t border-zinc-200/50 dark:border-zinc-800/50 pt-12">
-            <Education />
-          </section>
-          <section id="projects" className="border-t border-zinc-200/50 dark:border-zinc-800/50 pt-12">
-            <Projects />
-          </section>
-          <section id="blogs" className="border-t border-zinc-200/50 dark:border-zinc-800/50 pt-12">
-            <BlogPreview />
-          </section>
-          <section id="contact" className="border-t border-zinc-200/50 dark:border-zinc-800/50 pt-12 pb-24">
-            <Contact />
-          </section>
-        </div>
+  return (
+    <>
+      {showBoot && <BootScreen onSelect={handleBootSelect} />}
+
+      {effectiveViewMode === "dev" ? (
+        <main id="main-content">
+          <DevDesktop setViewMode={setViewMode} />
+        </main>
+      ) : (
+        <>
+          <SiteNav
+            onOpenPalette={() => setPaletteOpen(true)}
+            onSetViewMode={setViewMode}
+          />
+          <main id="main-content" className="relative">
+            <Hero />
+            <div className="shell divide-y divide-[var(--color-border)]">
+              <About />
+              <Experience />
+              <Education />
+              <Skills />
+              <Projects />
+              <BlogPreview />
+              <Contact />
+            </div>
+          </main>
+          <Footer />
+          <CommandPalette
+            key={paletteOpen ? "open" : "closed"}
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            onSetViewMode={setViewMode}
+          />
+        </>
       )}
-      <style jsx global>{`
-        .portfolio-wrapper {
-          display: flex;
-          flex-direction: column;
-          overflow-x: hidden;
-          width: 100%;
-        }
-        section {
-          scroll-margin-top: 2rem;
-        }
-      `}</style>
-    </main>
+    </>
   );
 }
 
 export default function Home() {
   return (
-    <Suspense fallback={null}>
+    <Suspense
+      fallback={
+        <div className="flex h-screen w-full items-center justify-center bg-[#14131A] font-mono text-xs tracking-widest text-zinc-400">
+          loading…
+        </div>
+      }
+    >
       <HomeContent />
     </Suspense>
   );
