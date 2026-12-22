@@ -26,20 +26,28 @@ const DevDesktop = dynamic(() => import("@/components/dev/DevDesktop"), {
 });
 
 const MOBILE_BREAKPOINT = 768;
+const MOBILE_QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`;
 
 const noopSubscribe = () => () => {};
 const getStoredView = () => sessionStorage.getItem("viewMode");
 const getBootShown = () => sessionStorage.getItem("bootShown");
 const getServerNull = () => null;
+const subscribeMobile = (onChange: () => void) => {
+  const mq = window.matchMedia(MOBILE_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+};
+const getIsMobile = () => window.matchMedia(MOBILE_QUERY).matches;
+const getServerFalse = () => false;
 
 function HomeContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [isMobile, setIsMobile] = useState(false);
   const [bootDismissed, setBootDismissed] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
+  const isMobile = useSyncExternalStore(subscribeMobile, getIsMobile, getServerFalse);
   const storedView = useSyncExternalStore(noopSubscribe, getStoredView, getServerNull);
   const bootShown = useSyncExternalStore(noopSubscribe, getBootShown, getServerNull);
   const viewParam = searchParams.get("view");
@@ -49,14 +57,7 @@ function HomeContent() {
       : storedView === "dev"
         ? "dev"
         : "normal";
-  const showBoot = !bootDismissed && !viewParam && !bootShown;
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const showBoot = !isMobile && !bootDismissed && !viewParam && !bootShown;
 
   const setViewMode = useCallback(
     (mode: "normal" | "dev") => {

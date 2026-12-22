@@ -418,7 +418,7 @@ export default function DevDesktop({
         }
       } else {
         const indexOffset = windows.filter((w) => !w.isTerminal && w.id !== "resume").length;
-        const defaultX = typeof window !== "undefined" ? Math.max(window.innerWidth * 0.2 + indexOffset * 34, 40) : 120;
+        const defaultX = typeof window !== "undefined" ? Math.min(Math.max(window.innerWidth * 0.2 + indexOffset * 34, 40), Math.max(window.innerWidth - 900, 40)) : 120;
         const defaultY = typeof window !== "undefined" ? Math.max(window.innerHeight * 0.12 + indexOffset * 26, 60) : 100;
         const newWindow: WindowInstance = {
           id: folder.name,
@@ -783,6 +783,7 @@ export default function DevDesktop({
         .win-unmaximizing { animation: winUnmaximize ${ANIM_DURATION.unmaximize}ms cubic-bezier(0.4, 0, 0.2, 1) forwards; }
         .win-open { opacity: 1; }
         .desktop-icon { animation: desktopIn 0.45s cubic-bezier(0.34, 1.36, 0.64, 1) both; }
+        .dev-window-content > section { padding-top: 0; padding-bottom: 0; }
         @media (prefers-reduced-motion: reduce) {
           .win-opening, .win-closing, .win-minimizing, .win-restoring,
           .win-maximizing, .win-unmaximizing, .desktop-icon {
@@ -1006,7 +1007,7 @@ export default function DevDesktop({
               }}
               onClick={() => focusWindow(win.id)}
               className={`absolute flex flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] shadow-2xl ${animClass} ${
-                win.isMaximized ? "inset-0 h-full w-full rounded-none" : "h-[min(500px,calc(100vh-8rem))] w-[min(740px,calc(100vw-1.5rem))]"
+                win.isMaximized ? "inset-0 h-full w-full rounded-none" : "h-[min(620px,calc(100vh-8rem))] w-[min(880px,calc(100vw-1.5rem))]"
               }`}
               style={{
                 zIndex: win.isMaximized ? 5000 : win.zIndex,
@@ -1069,8 +1070,8 @@ export default function DevDesktop({
                     </p>
                   </div>
                 ) : (
-                  <div className="h-full w-full animate-[fadeIn_0.3s_ease-out] items-start justify-start overflow-y-auto p-8">
-                    <div className="mx-auto w-full max-w-4xl">{win.component}</div>
+                  <div className="dev-window-content mx-auto w-full max-w-4xl animate-[fadeIn_0.3s_ease-out] px-6 py-6 sm:px-8">
+                    {win.component}
                   </div>
                 )}
               </div>
