@@ -131,7 +131,7 @@ export default function SiteNav({
           <button
             type="button"
             onClick={() => onSetViewMode("dev")}
-            className="hidden items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent-strong)] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)] transition-all hover:-translate-y-0.5 hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent-strong)] md:inline-flex"
             aria-label="Switch to Dev Mode desktop"
           >
             <Terminal className="h-3.5 w-3.5" />
@@ -209,7 +209,7 @@ export default function SiteNav({
                 closeMenu();
                 onSetViewMode("dev");
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-xs font-semibold text-[var(--color-text-secondary)]"
+              className="hidden items-center justify-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 py-2.5 text-xs font-semibold text-[var(--color-text-secondary)] md:inline-flex"
             >
               <Terminal className="h-3.5 w-3.5" /> Dev Mode
             </button>

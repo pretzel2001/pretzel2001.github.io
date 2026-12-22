@@ -16,7 +16,6 @@ const BOOT_CONFIG = {
     { id: "coffee", text: "> brewing coffee ............ [ ok ]", tone: "default" },
     { id: "save", text: "> loading save file: Anannya Preeta", tone: "default" },
     { id: "role", text: "> role: full-stack engineer (.NET, React, SQL Server)", tone: "default" },
-    { id: "player", text: "> player one connected", tone: "default" },
     { id: "ready", text: "ready. pick your mode.", tone: "ok" },
   ] as const,
   cards: [
