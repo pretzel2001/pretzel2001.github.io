@@ -36,3 +36,9 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Recordings / Video
+recordings/
+video/
+*.mp4
+*.webm
