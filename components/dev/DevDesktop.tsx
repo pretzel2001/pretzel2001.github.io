@@ -204,6 +204,50 @@ function WelcomeCard({
   );
 }
 
+function detectClientPlatform(): { os: string; browser: string } {
+  if (typeof navigator === "undefined") {
+    return { os: "Unknown OS", browser: "Unknown Browser" };
+  }
+  const ua = navigator.userAgent;
+  let os = "Unknown OS";
+  if (/Windows NT/i.test(ua)) os = "Windows";
+  else if (/Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua)) os = "macOS";
+  else if (/Android/i.test(ua)) os = "Android";
+  else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+  else if (/Linux/i.test(ua)) os = "Linux";
+
+  let browser = "Browser";
+  if (/Edg\//i.test(ua)) browser = "Edge";
+  else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = "Chrome";
+  else if (/Firefox\//i.test(ua)) browser = "Firefox";
+  else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = "Safari";
+
+  return { os, browser };
+}
+
+function formatVisitorWhoami(location?: string): string {
+  const { os, browser } = detectClientPlatform();
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const lang = typeof navigator !== "undefined" ? navigator.language : "en";
+  const viewport =
+    typeof window !== "undefined" ? `${window.innerWidth}×${window.innerHeight}` : "unknown";
+  const localTime = new Date().toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const lines = [
+    "guest",
+    `Client   : ${browser} on ${os}`,
+    `Timezone : ${tz} (${lang}) · ${localTime}`,
+    `Viewport : ${viewport}`,
+  ];
+  if (location) {
+    lines.push(`Location : ${location}`);
+  }
+  return lines.join("\n");
+}
+
 export default function DevDesktop({
   setViewMode,
 }: {
@@ -224,6 +268,29 @@ export default function DevDesktop({
   const GREETING_TEXT = "Hey, this is Anannya Preeta";
 
   const terminalBottomRef = useRef<HTMLDivElement>(null);
+  const visitorLocationRef = useRef<string | undefined>(undefined);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 1500);
+    fetch("https://ipapi.co/json/", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { city?: string; country_name?: string } | null) => {
+        if (!data) return;
+        const parts = [data.city, data.country_name].filter(Boolean);
+        if (parts.length > 0) {
+          visitorLocationRef.current = parts.join(", ");
+        }
+      })
+      .catch(() => {
+        // Ignore network/adblocker errors; client info still renders cleanly.
+      })
+      .finally(() => window.clearTimeout(timer));
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
   const dragInfo = useRef<{
     id: string;
     startX: number;
@@ -461,7 +528,7 @@ export default function DevDesktop({
     const cleanCmd = terminalInput.trim();
     if (!cleanCmd) return;
 
-    const newLines: TerminalLine[] = [{ text: `preeta@dev:${currentDir}# ${cleanCmd}`, type: "input" }];
+    const newLines: TerminalLine[] = [{ text: `guest@preeta.dev:${currentDir}$ ${cleanCmd}`, type: "input" }];
     const args = cleanCmd.split(/\s+/);
     const primaryCmd = args[0].toLowerCase();
     const rest = args.slice(1).join(" ");
@@ -494,7 +561,7 @@ export default function DevDesktop({
             "  open <folder>          open a window (e.g. open projects)",
             "  cd <folder>            same as open",
             "  resume                 open Resume.pdf",
-            "  whoami                 short intro",
+            "  whoami                 current visitor session",
             "  skills                 tech I work with",
             "  experience             work history",
             "  projects               selected work",
@@ -527,7 +594,7 @@ export default function DevDesktop({
         break;
       case "whoami":
         newLines.push({
-          text: `${profile.name} — ${profile.role}\n${profile.availability} · ${profile.location} (${profile.timezone})`,
+          text: formatVisitorWhoami(visitorLocationRef.current),
           type: "output",
         });
         break;
@@ -577,7 +644,7 @@ export default function DevDesktop({
       case "neofetch":
         newLines.push({
           text: [
-            "       ▄▄▄        preeta@dev",
+            "       ▄▄▄        guest@preeta.dev",
             "    ▄█████▄       ----------",
             "   ██     ██      OS: Preeta OS 2.0",
             "   ██  ▄  ██      Role: Full-Stack Engineer & Interface Designer",
@@ -944,7 +1011,7 @@ export default function DevDesktop({
                 }`}
               >
                 <div className="text-xs font-semibold tracking-wide text-[var(--boot-text-muted)]">
-                  bash — preeta@dev:{currentDir}
+                  bash — guest@preeta.dev:{currentDir}
                 </div>
                 <div className="flex items-center gap-1">
                   <button type="button" aria-label="Minimize terminal" onClick={(e) => handleMinimizeWindow(win.id, e)} className="rounded p-1 text-[var(--boot-text-muted)] transition-colors hover:bg-[#332b24]">
@@ -978,7 +1045,7 @@ export default function DevDesktop({
                 ))}
                 <form onSubmit={handleTerminalSubmit} className="mt-2 flex w-full items-center">
                   <span className="mr-2 select-none font-bold text-[var(--boot-ok)]">
-                    preeta@dev:{currentDir}#
+                    guest@preeta.dev:{currentDir}$
                   </span>
                   <input
                     id="terminal-hidden-input"

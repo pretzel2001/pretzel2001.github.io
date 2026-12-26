@@ -60,6 +60,10 @@ export default function SiteNav({
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const isDark = theme === "dark";
+  const isMac =
+    mounted &&
+    typeof navigator !== "undefined" &&
+    /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
   return (
     <header
@@ -124,7 +128,7 @@ export default function SiteNav({
             <Search className="h-3.5 w-3.5" />
             <span className="hidden xl:inline">Jump to…</span>
             <kbd className="rounded border border-[var(--color-border)] px-1 font-mono text-[10px]">
-              <Command className="inline h-2.5 w-2.5" />K
+              {isMac ? <Command className="inline h-2.5 w-2.5" /> : "Ctrl+"}K
             </kbd>
           </button>
 
